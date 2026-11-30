@@ -11,24 +11,24 @@
   D.resident = {
     who: 'resident', role: T('THE CLOSING SET', 'EL SET DE CIERRE', 'O SET DE ENCERRAMENTO'), start: 'a', nodes: {
       a: {
-        text: T('"Don\'t look at me like that. I\'m hydrating." ÆRIEL is sitting on a flight case with a thermos of tea, headphones around the neck, shoes off. They have the posture of someone who has been awake for twenty hours and is at peace about it. "You\'re not staff. You\'re not press. You\'re lost, or lucky. Or, heaven help us, on a list."', '«No me mires así. Estoy hidratándome». ÆRIEL está sobre un flight case con un termo de té, auriculares al cuello, sin zapatos. Tiene la postura de alguien que lleva veinte horas sin dormir y lo lleva en paz. «No eres staff. No eres prensa. Te perdiste, o tuviste suerte. O, que dios nos ayude, estás en una lista».', '«Não me olha assim. Eu tô me hidratando». ÆRIEL está num flight case com uma garrafa térmica de chá, fones no pescoço, sem sapatos. Tem a postura de quem está há vinte horas sem dormir e em paz com isso. «Você não é staff. Não é imprensa. Se perdeu, ou teve sorte. Ou, Deus nos ajude, tá numa lista».'),
+        text: T('"Don\'t look at me like that. I\'m hydrating." ÆRIEL is by the decks with an open energy drink can, one headphone pressed to the ear, shoes off. They have the posture of someone who has been awake for twenty hours and is in the middle of cueing a track. "You\'re not staff. You\'re not press. Say it quick if you\'ve got something."', '«No me mires así. Estoy hidratándome». ÆRIEL está junto a la cabina con una lata abierta de bebida energética, un auricular pegado a la oreja, sin zapatos. Tiene la postura de alguien que lleva veinte horas despierto y está en medio de una mezcla. «No eres staff. No eres prensa. Dilo rápido si tienes algo que decir».', '«Não me olha assim. Eu tô me hidratando». ÆRIEL está nos decks com uma lata aberta de energético, um fone encostado no ouvido, sem sapatos. Tem a postura de quem está há vinte horas acordado e no meio de uma mixagem. «Você não é staff. Não é imprensa. Fala rápido se tiver algo».'),
         choices: [
-          { tone: 'care', t: T('Offer your water. "You\'ve been working all night."', 'Ofrecer tu agua. «Llevas toda la noche trabajando».', 'Oferecer sua água. «Você tá trabalhando a noite toda».'), req: { item: 'water' }, do: { item: { water: -1 }, care: 1, soc: 3, flag: 'resident_friend' }, next: 'friend' },
-          { tone: 'joke', t: T('"Wait. You\'re ÆRIEL. THE ÆRIEL. Æ000.X."', '«Espera. Eres ÆRIEL. ÆRIEL de verdad. Æ000.X».', '«Peraí. Você é ÆRIEL. ÆRIEL de verdade. Æ000.X».'), next: 'ae' },
-          { tone: 'ask', t: T('"What are you going to play at the end?"', '«¿Qué vas a tocar al final?»', '«O que você vai tocar no final?»'), next: 'play' },
-          { tone: 'chill', t: T('"Sorry. Just passing through. Good luck tonight."', '«Perdón. Solo paso. Suerte esta noche».', '«Desculpa. Só passando. Boa sorte hoje».'), do: { soc: 2 }, next: null }
+          { tone: 'care', t: T('Offer your water. "You\'ve been working all night."', 'Ofrecer tu agua. «Llevas toda la noche trabajando».', 'Oferecer sua água. «Você tá trabalhando a noite toda».'), req: { item: 'water' }, do: { item: { water: -1 }, care: 1, soc: 3, weird: -3, flag: 'resident_friend' }, next: 'friend' },
+          { tone: 'joke', t: T('"Wait. You\'re ÆRIEL. THE ÆRIEL. Æ000.X."', '«Espera. Eres ÆRIEL. ÆRIEL de verdad. Æ000.X».', '«Peraí. Você é ÆRIEL. ÆRIEL de verdade. Æ000.X».'), do: { fun: 2, soc: -1, weird: -1 }, next: 'ae' },
+          { tone: 'ask', t: T('"What are you going to play at the end?"', '«¿Qué vas a tocar al final?»', '«O que você vai tocar no final?»'), do: { fun: 4, soc: -1, weird: 1 }, next: 'play' },
+          { tone: 'chill', t: T('"Sorry. Just passing through. Good luck tonight."', '«Perdón. Solo paso. Suerte esta noche».', '«Desculpa. Só passando. Boa sorte hoje».'), do: { fun: -4, soc: 2 }, next: null }
         ]
       },
       ae: {
         text: [
-          T(`"Allegedly." They take a sip of tea. "Æ000.X is a party. I say 'curated dancefloor' with a straight face. Don't tell anyone I know how it sounds."`, `«Presuntamente». Toma un sorbo de té. «Æ000.X es una fiesta. Digo “pista curada” con la cara seria. No le digas a nadie que sé cómo suena».`, `«Supostamente». Toma um gole de chá. «A Æ000.X é uma festa. Eu digo “pista curada” com a cara séria. Não conta pra ninguém que eu sei como isso soa».`)
+          T(`"Allegedly." They take a sip of energy drink. "Æ000.X is a party. I say 'curated dancefloor' with a straight face. Don't tell anyone I know how it sounds."`, `«Presuntamente». Toma un sorbo de energética. «Æ000.X es una fiesta. Digo “pista curada” con la cara seria. No le digas a nadie que sé cómo suena».`, `«Supostamente». Toma um gole de energético. «A Æ000.X é uma festa. Eu digo “pista curada” com a cara séria. Não conta pra ninguém que eu sei como isso soa».`)
         ],
         choices: [
-          { tone: 'ask', t: T('"How do I get on the list?"', '«¿Cómo entro a la lista?»', '«Como eu entro na lista?»'), next: 'list' },
-          { tone: 'ask', t: T('"Is it true you read every single submission?"', '«¿Es verdad que leen cada solicitud?»', '«É verdade que vocês leem cada pedido?»'), next: 'sheet' },
-          { tone: 'ask', t: T('"What are the rules?"', '«¿Cuáles son las reglas?»', '«Quais são as regras?»'), next: 'rules' },
-          { tone: 'chill', t: T('"I love your parties."', '«Amo tus fiestas».', '«Amo suas festas».'), next: 'love' },
-          { tone: 'ask', t: T('"What are you going to play at the end?"', '«¿Qué vas a tocar al final?»', '«O que você vai tocar no final?»'), next: 'play' }
+          { tone: 'ask', t: T('"How do I get on the list?"', '«¿Cómo entro a la lista?»', '«Como eu entro na lista?»'), do: { soc: -1, fun: 1 }, next: 'list' },
+          { tone: 'ask', t: T('"Is it true you read every single submission?"', '«¿Es verdad que leen cada solicitud?»', '«É verdade que vocês leem cada pedido?»'), do: { soc: -1, weird: -1 }, next: 'sheet' },
+          { tone: 'ask', t: T('"What are the rules?"', '«¿Cuáles son las reglas?»', '«Quais são as regras?»'), do: { soc: -1, weird: -1 }, next: 'rules' },
+          { tone: 'chill', t: T('"I love your parties."', '«Amo tus fiestas».', '«Amo suas festas».'), do: { soc: 2, fun: 2 }, next: 'love' },
+          { tone: 'ask', t: T('"What are you going to play at the end?"', '«¿Qué vas a tocar al final?»', '«O que você vai tocar no final?»'), do: { fun: 2, soc: -1 }, next: 'play' }
         ]
       },
       list: {
@@ -43,14 +43,14 @@
       },
       rules: {
         text: [
-          T('"Rule one: no photos. Rule two: we do not discuss the no-photo rule on the dancefloor. Rule three: drink water. I will know." They lift the thermos like evidence.', '«Regla uno: sin fotos. Regla dos: no discutimos la regla de las fotos en la pista. Regla tres: toma agua. Lo voy a saber». Levanta el termo como evidencia.', '«Regra um: sem fotos. Regra dois: a gente não discute a regra das fotos na pista. Regra três: beba água. Eu vou saber». Levanta a garrafa térmica como prova.'),
+          T('"Rule one: no photos. Rule two: we do not discuss the no-photo rule on the dancefloor. Rule three: drink water. I will know." They lift the energy drink can like evidence.', '«Regla uno: sin fotos. Regla dos: no discutimos la regla de las fotos en la pista. Regla tres: toma agua. Lo voy a saber». Levanta la lata de energética como evidencia.', '«Regra um: sem fotos. Regra dois: a gente não discute a regra das fotos na pista. Regra três: beba água. Eu vou saber». Levanta a lata de energético como prova.'),
           T('"The FAQ is longer than some constitutions. Nobody has ever read it start to finish. I wrote it. I have not read it start to finish." A beat. "We call it sonic inquiry. It is a kick drum. The inquiry is whether you\'ll dance."', '«El FAQ es más largo que algunas constituciones. Nadie lo ha leído de principio a fin. Lo escribí yo. No lo he leído de principio a fin». Un momento. «Lo llamamos indagación sonora. Es un bombo. La indagación es si vas a bailar».', '«O FAQ é maior do que algumas constituições. Ninguém nunca leu do começo ao fim. Fui eu que escrevi. Eu não li do começo ao fim». Um instante. «A gente chama de investigação sonora. É um bumbo. A investigação é se você vai dançar».')
         ],
         once: true, do: { fun: 3, soc: 1, flag: 'ae_rules' },
         next: 'ae'
       },
       love: {
-        text: T('"Stop. I\'ll cry into my tea." They do not stop looking pleased. "One more secret, since you\'re kind: we take the dancing seriously and ourselves lightly. Mostly. In theory. On good nights."', '«Para. Voy a llorar en mi té». No dejan de verse contentes. «Un secreto más, ya que eres amable: nos tomamos la pista en serio y a nosotros mismos a la ligera. Casi siempre. En teoría. En las buenas noches».', '«Para. Vou chorar no meu chá». Não param de parecer contentes. «Mais um segredo, já que você é gentil: a gente leva a dança a sério e a si mesmo de leve. Quase sempre. Em teoria. Nas boas noites».'),
+        text: T('"Stop. I\'ll cry into my energy drink." They do not stop looking pleased. "One more secret, since you\'re kind: we take the dancing seriously and ourselves lightly. Mostly. In theory. On good nights."', '«Para. Voy a llorar en mi energética». No dejan de verse contentes. «Un secreto más, ya que eres amable: nos tomamos la pista en serio y a nosotros mismos a la ligera. Casi siempre. En teoría. En las buenas noches».', '«Para. Vou chorar no meu energético». Não param de parecer contentes. «Mais um segredo, já que você é gentil: a gente leva a dança a sério e a si mesmo de leve. Quase sempre. Em teoria. Nas boas noites».'),
         once: true, do: { soc: 4, fun: 3, flag: 'ae_love' },
         next: 'ae'
       },

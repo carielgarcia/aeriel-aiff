@@ -23,7 +23,7 @@
       a: {
         text: T(`"I am going to PEE ON THE FLOOR. I am telling you now. As a courtesy." She is bouncing from one foot to the other.`, `«Me voy a HACER PIS EN EL PISO. Te aviso ahora. Por cortesía». Salta de un pie al otro.`, `«Eu vou FAZER XIXI NO CHÃO. Tô avisando agora. Por cortesia». Ela pula de um pé pro outro.`),
         choices: [
-          { tone: 'care', t: T('"Go ahead of us. Seriously. Go."', '«Pasa antes que nosotros. En serio. Ve».', '«Vai na nossa frente. Sério. Vai».'), do: { flag: ['marga_helped', 'marga_done'], care: 1, fun: 1 }, next: null, react: T('She grabs your face with both hands and kisses the air next to your cheek. "You are a SAINT." The host looks over, notes it, says nothing.', 'Te agarra la cara con las dos manos y besa el aire junto a tu mejilla. «Eres un SANTO». El encargado mira, lo anota, no dice nada.', 'Ela agarra seu rosto com as duas mãos e beija o ar ao lado da sua bochecha. «Você é uma SANTA PESSOA». O responsável olha, registra, não diz nada.') },
+          { tone: 'care', t: T('"Go ahead of us. Seriously. Go."', '«Pasa antes que nosotros. En serio. Ve».', '«Vai na nossa frente. Sério. Vai».'), do: { flag: ['marga_helped', 'marga_done'], care: 1, fun: -1, weird: -2 }, next: null, react: T('She grabs your face with both hands and kisses the air next to your cheek. "You are a SAINT." The host looks over, notes it, says nothing.', 'Te agarra la cara con las dos manos y besa el aire junto a tu mejilla. «Eres un SANTO». El encargado mira, lo anota, no dice nada.', 'Ela agarra seu rosto com as duas mãos e beija o ar ao lado da sua bochecha. «Você é uma SANTA PESSOA». O responsável olha, registra, não diz nada.') },
           { tone: 'blunt', t: T('"We\'re all waiting."', '«Todos estamos esperando».', '«Todo mundo tá esperando».'), do: { soc: -1 }, next: null },
           { tone: 'joke', t: T('"Have you tried not being thirsty?"', '«¿Probaste no tener sed?»', '«Já tentou não sentir sede?»'), do: { soc: -2, weird: 2 }, next: null, bad: true, react: T(`She gives you a flat look.`, `Te lanza una mirada plana.`, `Ela te lança um olhar seco.`) }
         ]
@@ -172,25 +172,24 @@
         who: 'benjamin',
         text: T('He opens his palm. A pale pill, a little crown stamped on it. "A guy in the queue outside sold it to me. Said it is the good stuff. I have never been so happy or so scared."', 'Abre la palma. Una pastilla pálida con una coronita estampada. «Un tipo de la fila de afuera me la vendió. Dijo que es de la buena. Nunca estuve tan feliz ni tan asustado».', 'Abre a palma. Um comprimido pálido, com uma coroinha estampada. «Um cara da fila lá fora me vendeu. Disse que é do bom. Nunca fiquei tão feliz nem tão assustado».'),
         choices: [
-          { tone: 'ask', t: T('"Who sold you that? What\'s in it?"', '«¿Quién te la vendió? ¿Qué tiene?»', '«Quem te vendeu? O que tem nisso?»'), next: 'ask' },
-          { tone: 'care', t: T('"We should get it checked. The quiet room has a table."', '«Deberíamos hacerla chequear. La sala tranquila tiene una mesa».', '«A gente devia mandar checar. A sala de calma tem uma mesa».'), req: { flag: 'quiet_known' }, do: { bond: { benjamin: 1 }, flag: 'plan_test' }, next: 'agree' },
-          { tone: 'care', t: T('"We should get it checked. Is there a table for that?"', '«Deberíamos hacerla chequear. ¿Hay una mesa para eso?»', '«A gente devia mandar checar. Tem alguma mesa pra isso?»'), req: { no: 'quiet_known' }, do: { bond: { benjamin: 1 }, flag: 'plan_test' }, next: 'agree' },
-          { tone: 'yes', t: T('"Let\'s do it. Half each."', '«Hagámoslo. La mitad cada uno».', '«Vamos. Metade pra cada um».'), do: { weird: 3 }, call: 'take_pill_untested', next: null },
-          { tone: 'no', t: T('"Put that away. Not here, not like this."', '«Guárdalo. Aquí no, así no».', '«Guarda isso. Aqui não, assim não».'), do: { bond: { benjamin: -1 }, flag: 'benjamin_insists' }, next: 'no' }
+          { tone: 'ask', t: T('"Who sold you that? What\'s in it?"', '«¿Quién te la vendió? ¿Qué tiene?»', '«Quem te vendeu? O que tem nisso?»'), do: { soc: -1 }, next: 'ask' },
+          { tone: 'care', t: T('"We should get it checked. Is there a table for that?"', '«Deberíamos hacerla chequear. ¿Hay una mesa para eso?»', '«A gente devia mandar checar. Tem alguma mesa pra isso?»'), do: { bond: { benjamin: 1 }, flag: 'plan_test' }, next: 'agree' },
+          { tone: 'yes', t: T('"Let\'s do it. Half each."', '«Hagámoslo. La mitad cada uno».', '«Vamos. Metade pra cada um».'), do: { fun: 3, hp: -5, weird: 1 }, call: 'take_pill_untested', next: null },
+          { tone: 'no', t: T('"Put that away. Not here, not like this."', '«Guárdalo. Aquí no, así no».', '«Guarda isso. Aqui não, assim não».'), do: { fun: -5, weird: -2, bond: { benjamin: -1 }, flag: 'benjamin_insists' }, next: 'no' }
         ]
       },
       ask: {
         who: 'benjamin',
-        text: T('"He said MDMA. He said a lot of things. He said it\'s \'clean\'. He had a really nice jacket." Benja looks at the pill like it might answer for itself.', '«Dijo MDMA. Dijo muchas cosas. Dijo que es “limpia”. Tenía una chaqueta muy linda». Benja mira la pastilla como si pudiera responder por sí misma.', '«Disse MDMA. Disse um monte de coisa. Disse que é “limpo”. Tinha uma jaqueta muito legal». O Benja olha pro comprimido como se ele pudesse responder por si.'),
+        text: T('"He said MDMA. He said a lot of things. He said it\'s \'clean\'. He had a really nice jacket." Benja looks at the pill.', '«Dijo MDMA. Dijo muchas cosas. Dijo que es “limpia”. Tenía una chaqueta muy linda». Benja mira la pastilla»', '«Disse MDMA. Disse um monte de coisa. Disse que é “limpo”. Tinha uma jaqueta muito legal». O Benja olha pro comprimido.'),
         choices: [
-          { tone: 'care', t: T('"A nice jacket is not an ingredient list. Let\'s get it checked."', '«Una chaqueta linda no es una lista de ingredientes. Hagámosla chequear».', '«Uma jaqueta bonita não é lista de ingredientes. Vamos mandar checar».'), do: { bond: { benjamin: 1 }, flag: 'plan_test' }, next: 'agree' },
-          { tone: 'yes', t: T('"…Fine. Half each. Trust the jacket."', '«…Bueno. La mitad cada uno. Confiemos en la chaqueta».', '«…Tá. Metade cada um. Confia na jaqueta».'), do: { weird: 3 }, call: 'take_pill_untested', next: null },
-          { tone: 'no', t: T('"No. Put it away."', '«No. Guárdalo».', '«Não. Guarda isso».'), do: { bond: { benjamin: -1 }, flag: 'benjamin_insists' }, next: 'no' }
+          { tone: 'care', t: T('"A nice jacket says nothing. Let\'s get it checked."', '«Una chaqueta linda dice nada. Hagámosla chequear».', '«Uma jaqueta bonita não diz nada. Vamos mandar checar».'), do: { fun: -1, soc: -1, weird: -3, bond: { benjamin: 1 }, flag: 'plan_test' }, next: 'agree' },
+          { tone: 'yes', t: T('"…Fine. Half each. Trust the jacket."', '«…Bueno. La mitad cada uno. Confiemos en la chaqueta».', '«…Tá. Metade cada um. Confia na jaqueta».'), do: { fun: 3, hp: -3, weird: 3 }, call: 'take_pill_untested', next: null },
+          { tone: 'no', t: T('"No. Put it away."', '«No. Guárdalo».', '«Não. Guarda isso».'), do: { fun: -3, soc: -1, weird: -3, bond: { benjamin: -1 }, flag: 'benjamin_insists' }, next: 'no' }
         ]
       },
       agree: {
         who: 'benjamin',
-        text: T(`"Checked. Okay. Yes. Responsible. We are responsible people!" He pockets the pill very carefully.`, `«Revisada. Bien. Sí. Responsables. ¡Somos gente responsable!» Guarda la pastilla con mucho cuidado.`, `«Checado. Tá. Sim. Responsáveis. Somos pessoas responsáveis!» Ele guarda o comprimido com muito cuidado.`),
+        text: T(`"Checked. Okay. Yes. Responsible." He pockets the pill very carefully.`, `«Revisada. Bien. Sí. Responsables.» Guarda la pastilla con mucho cuidado.`, `«Checado. Tá. Sim. Responsáveis.» Ele guarda o comprimido com muito cuidado.`),
         do: { quest: { q3: 'done', q4: 'done', q5: 'active' }, at: 200, flag: ['pill_known'] }
       },
       no: {
@@ -217,46 +216,45 @@
       },
       pill: {
         who: 'benjamin',
-        text: T('BENJA, bouncing, whispering: "Okay okay okay. While nobody can see — look what I got." He opens his palm. A pale pill with a tiny crown stamped on it. "A guy in the queue outside sold it to me. Said it\'s the good stuff. I have never been so happy or so scared."', 'BENJA, rebotando, susurrando: «Ok ok ok. Mientras nadie ve — mira lo que conseguí». Abre la palma. Una pastilla pálida con una coronita estampada. «Un tipo de la fila de afuera me la vendió. Dijo que es de la buena. Nunca estuve tan feliz ni tan asustado».', 'BENJA, quicando, sussurrando: «Tá tá tá. Enquanto ninguém vê — olha o que eu consegui». Abre a palma. Um comprimido pálido com uma coroinha estampada. «Um cara da fila lá fora me vendeu. Disse que é do bom. Nunca fiquei tão feliz nem tão assustado».'),
+        text: T('BENJA, bouncing, whispering: "Okay okay okay. While nobody can see — look what I got." He opens his palm. A pale pill with a tiny crown stamped on it. "A guy in the queue outside sold it to me. Said it\'s the good stuff.".', 'BENJA, rebotando, susurrando: «Ok ok ok. Mientras nadie ve — mira lo que conseguí». Abre la palma. Una pastilla pálida con una coronita estampada. «Un tipo de la fila de afuera me la vendió. Dijo que es de la buena.».', 'BENJA, quicando, sussurrando: «Tá tá tá. Enquanto ninguém vê — olha o que eu consegui». Abre a palma. Um comprimido pálido com uma coroinha estampada. «Um cara da fila lá fora me vendeu. Disse que é do bom.».'),
         do: { flag: 'pill_known' },
         choices: [
-          { tone: 'ask', t: T('"Who sold you that? What\'s in it?"', '«¿Quién te la vendió? ¿Qué tiene?»', '«Quem te vendeu? O que tem nisso?»'), next: 'ask' },
-          { tone: 'care', t: T('"We should get it checked. The quiet room has a table."', '«Deberíamos hacerla chequear. La sala tranquila tiene una mesa».', '«A gente devia mandar checar. A sala de calma tem uma mesa».'), req: { flag: 'quiet_known' }, do: { bond: { benjamin: 1 }, flag: 'plan_test' }, next: 'fena' },
-          { tone: 'care', t: T('"We should get it checked. Is there a table for that?"', '«Deberíamos hacerla chequear. ¿Hay una mesa para eso?»', '«A gente devia mandar checar. Tem alguma mesa pra isso?»'), req: { no: 'quiet_known' }, do: { bond: { benjamin: 1 }, flag: 'plan_test' }, next: 'fena' },
-          { tone: 'yes', t: T('"Let\'s do it. Half each."', '«Hagámoslo. La mitad cada uno».', '«Vamos. Metade pra cada um».'), do: { weird: 4 }, call: 'take_pill_untested', next: 'fena' },
-          { tone: 'no', t: T('"Put that away. Not in here, not like this."', '«Guárdalo. Aquí no, así no».', '«Guarda isso. Aqui não, assim não».'), do: { bond: { benjamin: -1 }, flag: 'benjamin_insists' }, next: 'fena' }
+          { tone: 'ask', t: T('"Who sold you that? What\'s in it?"', '«¿Quién te la vendió? ¿Qué tiene?»', '«Quem te vendeu? O que tem nisso?»'), do: { fun: -1, soc: -1, weird: -3 }, next: 'ask' },
+          { tone: 'care', t: T('"We should get it checked. The quiet room has a table for that."', '«Deberíamos hacerla chequear. La sala tranquila tiene una mesa para eso».', '«A gente devia mandar checar. A sala de calma tem uma mesa pra isso».'), do: { soc: -1, weird: -5, bond: { benjamin: 1 }, flag: 'plan_test' }, next: 'fena' },
+          { tone: 'yes', t: T('"Let\'s do it. Half each."', '«Hagámoslo. La mitad cada uno».', '«Vamos. Metade pra cada um».'), do: { fun: 3, hp: -3, weird: 3 }, call: 'take_pill_untested', next: 'fena' },
+          { tone: 'no', t: T('"Put that away. Not in here, not like this."', '«Guárdalo. Aquí no, así no».', '«Guarda isso. Aqui não, assim não».'), do: { fun: -5, soc: -1, weird: -3, bond: { benjamin: -1 }, flag: 'benjamin_insists' }, next: 'fena' }
         ]
       },
       ask: {
         who: 'benjamin',
         text: T('"He said MDMA. He said a lot of things. He said it\'s \'clean\'. He had a really nice jacket."', '«Dijo MDMA. Dijo muchas cosas. Dijo que es “limpia”. Tenía una chaqueta muy linda».', '«Disse MDMA. Disse um monte de coisa. Disse que é “limpo”. Tinha uma jaqueta muito legal».'),
         choices: [
-          { tone: 'care', t: T('"A nice jacket is not an ingredient list. Get it checked."', '«Una chaqueta linda no es una lista de ingredientes. Hay que chequearla».', '«Jaqueta bonita não é lista de ingredientes. Tem que checar».'), do: { bond: { benjamin: 1 }, flag: 'plan_test' }, next: 'fena' },
-          { tone: 'yes', t: T('"…Fine. Half each. Trust the jacket."', '«…Bueno. La mitad cada uno. Confiemos en la chaqueta».', '«…Tá. Metade cada um. Confia na jaqueta».'), do: { weird: 4 }, call: 'take_pill_untested', next: 'fena' },
-          { tone: 'no', t: T('"No. Put it away."', '«No. Guárdalo».', '«Não. Guarda isso».'), do: { bond: { benjamin: -1 }, flag: 'benjamin_insists' }, next: 'fena' }
+          { tone: 'care', t: T('"A nice jacket is not a list of components. Get it checked."', '«Una chaqueta linda no es una lista de componentes. Hay que chequearla».', '«Jaqueta bonita não é lista de componentes. Tem que checar».'), do: { fun: -1, soc: -1, weird: -5, bond: { benjamin: 1 }, flag: 'plan_test' }, next: 'fena' },
+          { tone: 'yes', t: T('"…Fine. Half each. Trust the guy in the jacket."', '«…Bueno. La mitad cada uno. Confiemos en el tipo de la chaqueta».', '«…Tá. Metade cada um. Confia no cara da jaqueta».'), do: { fun: 5, soc: 2, hp: -5, weird: 4 }, call: 'take_pill_untested', next: 'fena' },
+          { tone: 'no', t: T('"No. Put it away."', '«No. Guárdalo».', '«Não. Guarda isso».'), do: { fun: -2, weird: -4, bond: { benjamin: -1 }, flag: 'benjamin_insists' }, next: 'fena' }
         ]
       },
       fena: {
         who: 'fena',
         text: T(`In the corner by the bin, Feña is breathing fast and shallow, his hand flat on his chest. "I'm fine. I'm fine. It's just— small. And loud. And I can't—"`, `En la esquina junto al basurero, Feña respira rápido y poco, con la mano plana sobre el pecho. «Estoy bien. Estoy bien. Es solo… chico. Y fuerte. Y no puedo…»`, `No canto, perto da lixeira, o Feña respira rápido e raso, com a mão aberta no peito. «Tô bem. Tô bem. É só… pequeno. E alto. E eu não consigo…»`),
         choices: [
-          { tone: 'care', t: T('Breathe with him. In, out. Slow. "Follow me."', 'Respirar con él. Adentro, afuera. Lento. «Sígueme».', 'Respirar com ele. Entra, sai. Devagar. «Me acompanha».'), call: 'stall_breath', do: { flag: 'breath_pending' }, next: null, free: true },
-          { tone: 'water', t: T('Hand him your water bottle.', 'Darle tu botella de agua.', 'Passar sua garrafa de água pra ele.'), req: { item: 'water' }, do: { item: { water: -1 }, care: 1, bond: { fena: 1 }, flag: 'fena_water' }, next: 'fena2', react: T(`He drinks, holding the bottle with both hands. Some of the shaking leaves his shoulders.`, `Bebe, sosteniendo la botella con las dos manos. Parte del temblor sale de sus hombros.`, `Ele bebe, segurando a garrafa com as duas mãos. Parte do tremor sai dos ombros dele.`) },
-          { tone: 'blunt', t: T('"Relax, bro. It\'s a toilet."', '«Relájate, bro. Es un baño».', '«Relaxa, mano. É um banheiro».'), do: { bond: { fena: -2 }, soc: -2, flag: 'fena_rough' }, next: 'knock', bad: true, react: T(`Feña's face closes. "…Right. Sorry."`, `La cara de Feña se cierra. «…Cierto. Perdón».`, `O rosto do Feña se fecha. «…Certo. Desculpa».`) }
+          { tone: 'care', t: T('Breathe with him. In, out. Slow. "Follow me."', 'Respirar con él. Adentro, afuera. Lento. «Sígueme».', 'Respirar com ele. Entra, sai. Devagar. «Me acompanha».'), call: 'stall_breath', do: { hp: 5, weird: -10, flag: 'breath_pending' }, next: null, free: true },
+          { tone: 'water', t: T('Hand him your water bottle.', 'Darle tu botella de agua.', 'Passar sua garrafa de água pra ele.'), req: { item: 'water' }, do: { item: { water: -1 }, care: 1, weird: -5, bond: { fena: 1 }, flag: 'fena_water' }, next: 'tato2', react: T(`He drinks, holding the bottle with both hands. Some of the shaking leaves his shoulders.`, `Bebe, sosteniendo la botella con las dos manos. Parte del temblor sale de sus hombros.`, `Ele bebe, segurando a garrafa com as duas mãos. Parte do tremor sai dos ombros dele.`) },
+          { tone: 'blunt', t: T('"Relax. We\'re in a toilet."', '«Relájate. Estamos en un baño».', '«Relaxa. Estamos num banheiro».'), do: { bond: { fena: -2 }, fun: -3, soc: -3, weird: 8, flag: 'fena_rough' }, next: 'knock', bad: true, react: T(`Feña's face closes. "…Right. Sorry."`, `La cara de Feña se cierra. «…Cierto. Perdón».`, `O rosto do Feña se fecha. «…Certo. Desculpa».`) }
         ]
       },
-      fena2: {
+      tato2: {
         who: 'fena',
-        text: T('"Can you — can you stay close to me? Just for a few minutes." His breathing is still ragged, but there is a floor under it now.', '«¿Puedes — puedes quedarte cerca de mí? Solo unos minutos». Su respiración sigue entrecortada, pero ahora hay un piso debajo.', '«Você pode — pode ficar perto de mim? Só uns minutos». A respiração dele ainda tá ofegante, mas agora tem um chão embaixo.'),
+        text: T('"Can you — can you stay close to me? Just for a few minutes." His breathing is still ragged, but it sounds better now.', '«¿Puedes — puedes quedarte cerca de mí? Solo unos minutos». Su respiración sigue entrecortada, pero ahora se escucha mejor.', '«Você pode — pode ficar perto de mim? Só uns minutos». A respiração dele ainda tá ofegante, mas agora soa melhor.'),
         choices: [
-          { tone: 'care', t: T('Breathe with him. In, out. Slow.', 'Respirar con él. Adentro, afuera. Lento.', 'Respirar com ele. Entra, sai. Devagar.'), call: 'stall_breath', do: { flag: 'breath_pending' }, next: null, free: true },
-          { tone: 'chill', t: T('"Right here. Not going anywhere."', '«Aquí mismo. No me voy a ninguna parte».', '«Aqui mesmo. Não vou a lugar nenhum».'), do: { bond: { fena: 1 }, flag: 'fena_calm' }, next: 'knock' }
+          { tone: 'care', t: T('Breathe with him. In, out. Slow.', 'Respirar con él. Adentro, afuera. Lento.', 'Respirar com ele. Entra, sai. Devagar.'), call: 'stall_breath', do: { weird: -10, flag: 'breath_pending' }, next: null, free: true },
+          { tone: 'chill', t: T('"Right here. Not going anywhere."', '«Aquí mismo. No me voy a ninguna parte».', '«Aqui mesmo. Não vou a lugar nenhum».'), do: { fun: 5, soc: 3, weird: -5, bond: { fena: 1 }, flag: 'fena_calm' }, next: 'knock' }
         ]
       },
       knock: {
         text: [
-          T('Knock. Knock. Three flat knocks of a mop handle on the stall door. A voice that has no hurry in it at all:', 'Toc. Toc. Tres golpes planos de un palo de trapeador en la puerta de la cabina. Una voz que no tiene ninguna prisa:', 'Toc. Toc. Três batidas secas de um cabo de esfregão na porta da cabine. Uma voz sem nenhuma pressa:'),
-          T('"Whoever is in there. All of you. Come out one at a time, like a family leaving a plane."', '«Quien esté ahí. Todos. Salgan de a uno, como una familia que baja de un avión».', '«Quem estiver aí. Todos. Saiam um de cada vez, feito uma família descendo de um avião».')
+          T('Knock. Knock. Three flat knocks of a mop handle on the stall door. A voice that has no hurry in it at all:', 'Toc. Toc. Tres golpes planos de un palo de trapeador en la puerta de la cabina. Una voz que no tiene prisa:', 'Toc. Toc. Três batidas secas de um cabo de esfregão na porta da cabine. Uma voz sem nenhuma pressa:'),
+          T('"Whoever is in there. All of you. Come out one at a time."', '«Quien esté ahí. Todos. Salgan de a uno».', '«Quem estiver aí. Todos. Saiam um de cada vez».')
         ],
         do: { quest: { q3: 'done', q4: 'active' }, at: 205 }
       }
@@ -281,8 +279,8 @@
     forced: true, after: 'rosa_start', start: 'a', nodes: {
       a: {
         text: [
-          T('Knock. Knock. Three flat knocks of a mop handle on the stall door. A voice that has no hurry in it at all:', 'Toc. Toc. Tres golpes planos de un palo de trapeador en la puerta de la cabina. Una voz que no tiene ninguna prisa:', 'Toc. Toc. Três batidas secas de um cabo de esfregão na porta da cabine. Uma voz sem nenhuma pressa:'),
-          T('"Whoever is in there. All of you. Come out one at a time, like a family leaving a plane."', '«Quien esté ahí. Todos. Salgan de a uno, como una familia que baja de un avión».', '«Quem estiver aí. Todos. Saiam um de cada vez, feito uma família descendo de um avião».')
+          T('Knock. Knock. Three flat knocks of a mop handle on the stall door. A voice that has no hurry in it at all:', 'Toc. Toc. Tres golpes planos de un palo de trapeador en la puerta de la cabina. Una voz que no tiene prisa:', 'Toc. Toc. Três batidas secas de um cabo de esfregão na porta da cabine. Uma voz sem nenhuma pressa:'),
+          T('"Whoever is in there. All of you. Come out one at a time."', '«Quien esté ahí. Todos. Salgan de a uno».', '«Quem estiver aí. Todos. Saiam um de cada vez».')
         ],
         do: { quest: { q3: 'done', q4: 'active' }, at: 205 }
       }
@@ -357,28 +355,27 @@
       a: {
         text: [
           T(`You file out in order. Rosa holds the mop upright, one eyebrow raised. She counts you with her chin.`, `Salen en fila. Rosa sostiene el trapeador en vertical, con una ceja alzada. Los cuenta con la barbilla.`, `Vocês saem em fila. A Rosa segura o esfregão em pé, uma sobrancelha erguida. Ela conta vocês com o queixo.`),
-          T('"Three. Four? I stopped counting. I have been in this room for nine hours. I have found everything in these stalls. EVERYTHING. A first today: a family reunion."', '«Tres. ¿Cuatro? Dejé de contar. Llevo nueve horas en este baño. He encontrado de todo en estas cabinas. DE TODO. Hoy, una primera vez: una reunión familiar».', '«Três. Quatro? Parei de contar. Tô há nove horas nesta sala. Já encontrei de tudo nessas cabines. DE TUDO. Hoje, uma estreia: reunião de família».')
+          T('"Three. Four?. I have been in this room for hours. I have found everything in these stalls. EVERYTHING. Today, for the first time: a family reunion."', '«Tres. ¿Cuatro?. Llevo horas en este baño. He encontrado de todo en estas cabinas. DE TODO. Hoy, por primera vez: una reunión familiar».', '«Três. Quatro?. Tô há horas nesta sala. Já encontrei de tudo nessas cabines. DE TUDO. Hoje, pela primeira vez: reunião de família».')
         ],
         do: { flag: 'rosa_met' },
         choices: [
-          { tone: 'honest', t: T('"We\'re sorry. One of us was panicking and we didn\'t want to leave him alone."', '«Lo sentimos. Uno de nosotros estaba en pánico y no queríamos dejarlo solo».', '«A gente sente muito. Um de nós tava em pânico e a gente não queria deixar sozinho».'), req: { any: ['fena_checked', 'fena_calm', 'fena_water', 'fena_rough'] }, next: 'honest' },
-          { tone: 'honest', t: T('"Luisa had to pee, and we move together. We should have thought about you."', '«Luisa tenía que hacer pipí y nos movemos juntos. Deberíamos haber pensado en ti».', '«A Luisa precisava fazer xixi e a gente se move junto. A gente devia ter pensado em você».'), next: 'honest' },
-          { tone: 'care', t: T('"Have you had any water today? Please, take this."', '«¿Tomaste agua hoy? Por favor, toma esto».', '«Você bebeu água hoje? Por favor, pega isso».'), req: { item: 'water' }, do: { item: { water: -1 }, care: 1, flag: 'rosa_water' }, next: 'warm' },
-          { tone: 'care', t: T('"Let us help you clean up. We left it tidy, but let us check."', '«Déjanos ayudarte a limpiar. Lo dejamos ordenado, pero déjanos revisar».', '«Deixa a gente ajudar a limpar. A gente deixou arrumado, mas deixa conferir».'), do: { care: 1, time: 5, soc: -1, flag: 'rosa_helped_clean' }, next: 'warm' },
-          { tone: 'joke', t: T('"Team-building exercise."', '«Ejercicio de integración de equipo».', '«Dinâmica de integração de equipe».'), next: 'joke' },
-          { tone: 'lie', t: T('"It was just me and my friend. These two were waiting."', '«Éramos solo yo y mi amigo. Estos dos esperaban».', '«Era só eu e meu amigo. Esses dois estavam esperando».'), do: { weird: 5, soc: -2, flag: 'rosa_lied' }, next: 'cold' },
+          { tone: 'honest', t: T('"We\'re sorry. One of us was panicking and we didn\'t want to leave him alone."', '«Lo sentimos. Uno de nosotros estaba en pánico y no queríamos dejarlo solo».', '«A gente sente muito. Um de nós tava em pânico e a gente não queria deixar sozinho».'), req: { any: ['fena_checked', 'fena_calm', 'fena_water', 'fena_rough'] }, do: { soc: -1, weird: -3 }, next: 'honest' },
+          { tone: 'honest', t: T('"Luisa had to pee, and we move together. There was nobody to hold the door."', '«Luisa tenía que hacer pipí y nos movemos juntos. No había nadie que sostuviera la puerta.».', '«A Luisa precisava fazer xixi e a gente se move junto. Não tinha ninguém pra segurar a porta.».'), do: { fun: 2, soc: -1, weird: -2 }, next: 'honest' },
+          { tone: 'care', t: T('"We left the bathroom tidy, but let us check."', '«Dejamos el baño ordenado, pero déjanos revisar».', '«A gente deixou o banheiro arrumado, mas deixa conferir».'), do: { care: 1, time: 5, fun: -2, soc: -1, weird: -5, flag: 'rosa_helped_clean' }, next: 'warm' },
+          { tone: 'joke', t: T('"It was a team-building exercise."', '«Fue un ejercicio de integración de equipo».', '«Foi uma dinâmica de integração de equipe».'), do: { fun: 5, soc: 2, weird: 2 }, next: 'joke' },
+          { tone: 'lie', t: T('"It was just me and my friend. These two were waiting."', '«Éramos solo yo y mi amigo. Estos dos esperaban».', '«Era só eu e meu amigo. Esses dois estavam esperando».'), do: { fun: 4, weird: 5, soc: -2, flag: 'rosa_lied' }, next: 'cold' },
           { tone: 'blunt', t: T('"We all paid to get in, Rosa. We\'re in a hurry."', '«Todos pagamos entrada, Rosa. Estamos apurados».', '«Todo mundo pagou pra entrar, Rosa. Estamos com pressa».'), do: { weird: 8, soc: -4, flag: 'rosa_angry' }, next: 'angry', bad: true }
         ]
       },
       honest: {
         text: [
           T('Rosa\'s shoulders drop a centimetre. "Fine. Fine. That, I understand."', 'Los hombros de Rosa bajan un centímetro. «Bien. Bien. Eso lo entiendo».', 'Os ombros da Rosa descem um centímetro. «Tá. Tá. Isso eu entendo».'),
-          T('"Here\'s what I need. Leave it clean. Tell me if anybody is sick. And never lock a door on someone who is not okay. I don\'t care how many of you there are. I care about the mess, and whether anyone is dying in my stall."', '«Esto es lo que necesito. Déjenlo limpio. Avísenme si alguien se siente mal. Y nunca le echen traba a una puerta con alguien que no está bien. No me importa cuántos sean. Me importa el desorden, y si alguien se está muriendo en mi cabina».', '«O que eu preciso é isso. Deixem limpo. Me avisem se alguém passar mal. E nunca tranquem uma porta com alguém que não está bem. Não me importa quantos vocês são. Me importa a bagunça, e se alguém tá morrendo na minha cabine».')
+          T('"Here\'s what I need. Leave it clean. Tell me if anybody is sick. And never lock a door on someone who is not okay. I don\'t care how many of you there are. I care about the mess, and whether anyone is dying in a stall."', '«Esto es lo que necesito. Déjenlo limpio. Avísenme si alguien se siente mal. Y nunca le echen traba a una puerta con alguien que no está bien. No me importa cuántos sean. Me importa el desorden, y si alguien se está muriendo en una cabina».', '«O que eu preciso é isso. Deixem limpo. Me avisem se alguém passar mal. E nunca tranquem uma porta com alguém que não está bem. Não me importa quantos vocês são. Me importa a bagunça, e se alguém tá morrendo numa cabine».')
         ],
         choices: [
-          { tone: 'honest', t: T('"Understood. And one of us has a pill we\'re going to get checked. We haven\'t taken anything."', '«Entendido. Y uno de nosotros tiene una pastilla que vamos a hacer chequear. No tomamos nada».', '«Entendido. E um de nós tem um comprimido que vamos mandar checar. A gente não tomou nada».'), req: { flag: 'plan_test' }, do: { soc: -1, flag: ['rosa_honest', 'rosa_ally'] }, next: 'ally' },
-          { tone: 'honest', t: T('"Understood. Thank you for not throwing us out."', '«Entendido. Gracias por no echarnos».', '«Entendido. {Obrigado|Obrigada|Valeu} por não nos expulsar».'), do: { flag: 'rosa_ok' }, next: 'ok' },
-          { tone: 'ask', t: T('"Was it okay? Anything you want us to do?"', '«¿Estuvo bien? ¿Algo que quieras que hagamos?»', '«Tudo bem? Quer que a gente faça alguma coisa?»'), do: { care: 1 }, next: 'warm' }
+          { tone: 'honest', t: T('"Understood. And one of us has a pill we\'re going to get checked. We haven\'t taken anything."', '«Entendido. Y uno de nosotros tiene una pastilla que vamos a hacer chequear. No tomamos nada».', '«Entendido. E um de nós tem um comprimido que vamos mandar checar. A gente não tomou nada».'), req: { flag: 'plan_test' }, do: { soc: -1, weird: -1, flag: ['rosa_honest', 'rosa_ally'] }, next: 'ally' },
+          { tone: 'honest', t: T('"Understood. Thank you for not throwing us out."', '«Entendido. Gracias por no echarnos».', '«Entendido. {Obrigado|Obrigada|Valeu} por não nos expulsar».'), do: { soc: -1, weird: -1, flag: 'rosa_ok' }, next: 'ok' },
+          { tone: 'ask', t: T('"Was it okay? Anything you want us to do?"', '«¿Estuvo bien? ¿Algo que quieras que hagamos?»', '«Tudo bem? Quer que a gente faça alguma coisa?»'), do: { care: 1, soc: -1, weird: -1 }, next: 'warm' }
         ]
       },
       warm: {
@@ -387,7 +384,7 @@
         next: 'ally'
       },
       ally: {
-        text: T(`She nods at a grey door marked STAFF ONLY. "Behind the stage. Ask me nicely and I leave it open. If anyone's carrying anything, Isi, quiet room. A table, a notebook, no names."`, `Señala una puerta gris con el letrero STAFF ONLY. «Detrás del escenario. Pídemelo bien y la dejo abierta. Si alguien lleva algo, Isi, en la sala tranquila. Una mesa, un cuaderno, sin nombres».`, `Ela aponta uma porta cinza com o aviso STAFF ONLY. «Atrás do palco. Pede com jeito e eu deixo aberta. Se alguém estiver carregando algo, a Isi, na sala de calma. Uma mesa, um caderno, sem nomes».`),
+        text: T(`She nods at a grey door marked STAFF ONLY. "Behind the stage. Ask me nicely and I leave it open. If anyone's carrying anything, find Isi in the quiet room."`, `Señala una puerta gris con el letrero STAFF ONLY. «Detrás del escenario. Pídemelo bien y la dejo abierta. Si alguien lleva algo, busca a Isi en la sala tranquila».`, `Ela aponta uma porta cinza com o aviso STAFF ONLY. «Atrás do palco. Pede com jeito e eu deixo aberta. Se alguém estiver carregando algo, procura a Isi na sala de calma».`),
         do: { flag: ['rosa_ally', 'quiet_known'], quest: { q4: 'done', q5: 'active' }, at: 215 }
       },
       ok: {
@@ -401,11 +398,11 @@
         ]
       },
       joke_ok: {
-        text: T('One corner of her mouth moves. "Team building. In my toilet. At two in the morning." She breathes out through her nose. "Next time you build a team, do it in the corridor. Go on. Out."', 'Una comisura de su boca se mueve. «Integración de equipo. En mi baño. A las dos de la mañana». Exhala por la nariz. «La próxima vez que integres un equipo, hazlo en el pasillo. Vamos. Afuera».', 'Um canto da boca dela se mexe. «Integração de equipe. No meu banheiro. Às duas da manhã». Ela expira pelo nariz. «Da próxima vez que integrar uma equipe, faça no corredor. Vai. Fora».'),
+        text: T('One corner of her mouth moves. "Team building. In my toilet. At two in the morning." She breathes out through her nose. "Next time you want to reinforce a team, do it in the corridor. Go on. Out."', 'Una comisura de su boca se mueve. «Integración de equipo. En mi baño. A las dos de la mañana». Exhala por la nariz. «La próxima vez que quieras reforzar un equipo, hazlo en el pasillo. Vamos. Afuera».', 'Um canto da boca dela se mexe. «Integração de equipe. No meu banheiro. Às duas da manhã». Ela expira pelo nariz. «Da próxima vez que quiser reforçar uma equipe, faça no corredor. Vai. Fora».'),
         do: { flag: 'rosa_ok', fun: 3, quest: { q4: 'done', q5: 'active' }, at: 212 }
       },
       joke_bad: {
-        text: T('She does not laugh. "I have a mop. You have a punchline. One of us is going to be wet by the end of this."', 'No se ríe. «Yo tengo un trapeador. Tú tienes un chiste. Alguno de los dos va a terminar mojado».', 'Ela não ri. «Eu tenho um esfregão. Você tem uma piada. Um de nós vai terminar molhado».'),
+        text: T('She does not laugh. "I have a mop. You have a punchline. It is not funny hearing this stuff when I am working so hard."', 'No se ríe. «Yo tengo un trapeador. Tú tienes un chiste. No es gracia escuchar estas cosas cuando estoy trabajando tanto».', 'Ela não ri. «Eu tenho um esfregão. Você tem uma piada. Não tem graça ouvir essas coisas quando tô trabalhando tanto».'),
         do: { weird: 5, soc: -3, flag: 'rosa_cold', quest: { q4: 'done', q5: 'active' }, at: 212 }
       },
       cold: {

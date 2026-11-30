@@ -122,23 +122,29 @@
       tell: t(`FEÑA, low: "Something soft. I've been loud all night. I'd like the rest to be quiet. Not empty. Quiet."`, `FEÑA, bajito: «Algo suave. Estuve fuerte toda la noche. Quisiera que el resto fuera tranquilo. No vacío. Tranquilo».`, `O FEÑA, baixinho: «Algo suave. Fiquei alto a noite toda. Queria que o resto fosse quieto. Não vazio. Quieto».`)
     }
   };
+  const TELL_DO = {
+    luisa: { flag: ['need_done_luisa', 'learned_luisa'], fun: 3, soc: 3, hp: -2, weird: -2 },
+    benjamin: { flag: ['need_done_benjamin', 'learned_benjamin'], fun: 5, soc: 3, hp: -3, weird: 2 },
+    fena: { flag: ['need_done_fena', 'learned_fena'], fun: 2, soc: 4, hp: 2, weird: -4 }
+  };
   CORE.forEach(function (f) {
     const N = NEEDS[f];
+    const skipBond = {}; skipBond[f] = -1;
     D['need_' + f] = {
       who: f, role: t('A SONG', 'UNA CANCIÓN', 'UMA MÚSICA'), start: 'a', nodes: {
         a: {
           text: N.ask,
           choices: [
             K('dance', N.dance, { free: true, call: 'need_dance_' + f, next: null }),
-            K('chill', t(`"Not tonight. I'll guess."`, `«Esta noche no. Voy a adivinar».`, `«Hoje não. Vou chutar».`), { do: { flag: ['need_done_' + f, 'need_skip_' + f] }, call: 'v22_q10check', next: null, react: N.skip }),
-            K('chill', t(`"Give me a minute."`, `«Dame un minuto».`, `«Me dá um minuto».`), { free: true, call: 'need_wait_' + f, next: null })
+            K('chill', t(`"Not tonight. I'll guess."`, `«Esta noche no. Voy a adivinar».`, `«Hoje não. Vou chutar».`), { do: { fun: -3, soc: -3, hp: 2, weird: 2, bond: skipBond, flag: ['need_done_' + f, 'need_skip_' + f] }, call: 'v22_q10check', next: null, react: N.skip }),
+            K('chill', t(`"Give me a minute."`, `«Dame un minuto».`, `«Me dá um minuto».`), { free: true, do: { soc: -1, weird: 1 }, call: 'need_wait_' + f, next: null })
           ]
         }
       }
     };
     D['need_tell_' + f] = {
       who: f, role: t('A SONG', 'UNA CANCIÓN', 'UMA MÚSICA'), forced: true, start: 'a', nodes: {
-        a: { text: N.tell, do: { flag: ['need_done_' + f, 'learned_' + f] }, next: null }
+        a: { text: N.tell, do: TELL_DO[f], next: null }
       }
     };
     S['need_dance_' + f] = function () {
@@ -189,17 +195,17 @@
 
   /* ============================================================ 2. THANK ÆRIEL — the DJ in the booth */
   const R = D.resident;
-  R.nodes.a.text = t(`ÆRIEL has one headphone on and both hands on the mixer. The booth is hot and smells of tea. "Short version: I'm mid-mix. If you're lost, the exit is behind you. If you're lucky, say it fast."`, `ÆRIEL tiene un auricular puesto y las dos manos en el mixer. La cabina está caliente y huele a té. «Versión corta: estoy a mitad de una mezcla. Si te perdiste, la salida está detrás de ti. Si tienes suerte, dilo rápido».`, `A ÆRIEL está com um fone no ouvido e as duas mãos no mixer. A cabine é quente e cheira a chá. «Versão curta: tô no meio de uma mixagem. Se você se perdeu, a saída fica atrás de você. Se teve sorte, fala rápido».`);
-  R.nodes.a.choices.push(K('care', t(`"Thank you. For the drop."`, `«Gracias. Por el drop».`, `«Valeu. Pelo drop».`), { req: { quest: { q11: 'active' } }, next: 'thank' }));
+  R.nodes.a.text = t(`ÆRIEL has one headphone pressed to their ear, left hand riding the pitch fader and right hand tweaking the EQ. An open energy drink can sits beside the CDJs. "Short version: I'm mid-transition. If you're lost, the exit's behind you. If you've got something to say, I'm listening — just don't drag it out."`, `ÆRIEL tiene un auricular pegado a la oreja, la mano izquierda en el pitch fader y la derecha ajustando el EQ. Al lado de los CDJ hay una lata abierta de bebida energética. «Versión corta: estoy en plena transición. Si te perdiste, la salida está detrás de ti. Si tienes algo que decir, te escucho — pero no te pongas lento para hablar».`, `A ÆRIEL está com um fone encostado no ouvido, a mão esquerda no pitch fader e a direita ajustando o EQ. Ao lado dos CDJs tem uma lata aberta de energético. «Versão curta: tô no meio de uma transição. Se você se perdeu, a saída fica atrás de você. Se tiver algo pra dizer, tô ouvindo — só não enrola pra falar».`);
+  R.nodes.a.choices.push(K('care', t(`"Thank you. For the drop."`, `«Gracias. Por el drop».`, `«Valeu. Pelo drop».`), { req: { quest: { q11: 'active' } }, do: { soc: 2, fun: 2, weird: -2 }, next: 'thank' }));
   /* the old free pick of the closing mood is gone: the set comes from what you carried */
   R.nodes.play = {
     text: function (s) {
-      if (s.time < 270) return t(`"I don't decide until I look at the room." ÆRIEL's eyes stay on the mixer. "FRAMES SHELL is spinning Sala 2 until 02:30 AM, then he brings the crate backstage and takes requests. I listen to him about half the time."`, `«No decido hasta mirar la sala». Los ojos de ÆRIEL siguen en el mixer. «FRAMES SHELL pincha en Sala 2 hasta las 02:30 AM, y luego baja al backstage con el cajón para recibir pedidos. Lo escucho más o menos la mitad de las veces».`, `«Eu só decido depois de olhar a sala». Os olhos da ÆRIEL continuam no mixer. «O FRAMES SHELL toca na Sala 2 até 02:30 AM e depois desce pro backstage com o caixote pra receber pedidos. Eu escuto ele mais ou menos metade das vezes».`);
-      return t(`"I don't decide until I look at the room." ÆRIEL's eyes stay on the mixer. "FRAMES SHELL has the crate backstage now and takes requests. Tell FRAMES what you hear. I listen to FRAMES about half the time."`, `«No decido hasta mirar la sala». Los ojos de ÆRIEL siguen en el mixer. «FRAMES SHELL ya tiene el cajón en el backstage y recibe pedidos. Dile a FRAMES lo que oyes. Escucho a FRAMES más o menos la mitad de las veces».`, `«Eu só decido depois de olhar a sala». Os olhos da ÆRIEL continuam no mixer. «O FRAMES SHELL já tá com o caixote no backstage e recebe pedidos. Fala pro FRAMES o que você ouve. Eu escuto o FRAMES mais ou menos metade das vezes».`);
+      if (s.time < 270) return t(`"I don't decide until I feel the room." ÆRIEL nudges the jog wheel and glances up for half a second. "FRAMES SHELL is spinning Sala 2 until 02:30 AM, then he brings the crate backstage and takes requests. Talk to him — keep it snappy, I listen to him about half the time."`, `«No decido hasta sentir la sala». ÆRIEL corrige el jog wheel y te mira medio segundo. «FRAMES SHELL pincha en Sala 2 hasta las 02:30 AM, y luego baja al backstage con el cajón para recibir pedidos. Habla con él, y al grano — lo escucho más o menos la mitad de las veces».`, `«Eu só decido depois de sentir a sala». A ÆRIEL acerta o jog wheel e olha pra você por meio segundo. «O FRAMES SHELL toca na Sala 2 até 02:30 AM e depois desce pro backstage com o caixote pra receber pedidos. Fala com ele, sem enrolação — eu escuto ele mais ou menos metade das vezes».`);
+      return t(`"I don't decide until I feel the room." ÆRIEL fades the bass back in without looking down. "FRAMES SHELL has the crate backstage now and takes requests. Tell FRAMES what you hear — just don't stall, I've got a transition in thirty seconds."`, `«No decido hasta sentir la sala». ÆRIEL sube el bajo de vuelta sin mirar abajo. «FRAMES SHELL ya tiene el cajón en el backstage y recibe pedidos. Dile a FRAMES lo que oyes — rápido, que en treinta segundos tengo mezcla».`, `«Eu só decido depois de sentir a sala». A ÆRIEL sobe o grave de volta sem olhar pra baixo. «O FRAMES SHELL já tá com o caixote no backstage e recebe pedidos. Fala pro FRAMES o que você ouve — rápido, que em trinta segundos tenho virada».`);
     },
     choices: [
-      K('ask', t(`"How do I get backstage?"`, `«¿Cómo llego al backstage?»`, `«Como eu chego ao backstage?»`), { next: 'back' }),
-      K('chill', t(`"Thanks."`, `«Gracias».`, `«Valeu».`), { free: true, next: null })
+      K('ask', t(`"How do I get backstage?"`, `«¿Cómo llego al backstage?»`, `«Como eu chego ao backstage?»`), { do: { soc: -1, weird: -1 }, next: 'back' }),
+      K('chill', t(`"Got it, I'll let you mix."`, `«Entendido, te dejo mezclar».`, `«Entendido, te deixo mixar».`), { free: true, do: { soc: 1, fun: 1 }, next: null })
     ]
   };
   R.nodes.back = {
@@ -208,22 +214,22 @@
   };
   R.nodes.friend = {
     text: function (s) {
-      if (s.time < 270) return t(`ÆRIEL drinks half the bottle without looking up. "Nobody brings the DJ water. People bring the DJ shots." A pause. "The staff door is right of the booth. FRAMES is spinning Sala 2 until 02:30 AM; after that he's backstage with the crate."`, `ÆRIEL se toma la mitad de la botella sin levantar la vista. «Nadie le trae agua al DJ. La gente le trae shots». Una pausa. «La puerta de staff está a la derecha de la cabina. FRAMES pincha en Sala 2 hasta las 02:30 AM; después baja al backstage con el cajón».`, `A ÆRIEL bebe metade da garrafa sem levantar os olhos. «Ninguém traz água pro DJ. O pessoal traz shot». Uma pausa. «A porta do staff fica à direita da cabine. O FRAMES toca na Sala 2 até 02:30 AM; depois ele desce pro backstage com o caixote».`);
-      return t(`ÆRIEL drinks half the bottle without looking up. "Nobody brings the DJ water. People bring the DJ shots." A pause. "The staff door is right of the booth. Tell FRAMES I sent you."`, `ÆRIEL se toma la mitad de la botella sin levantar la vista. «Nadie le trae agua al DJ. La gente le trae shots». Una pausa. «La puerta de staff está a la derecha de la cabina. Dile a FRAMES que te mando yo».`, `A ÆRIEL bebe metade da garrafa sem levantar os olhos. «Ninguém traz água pro DJ. O pessoal traz shot». Uma pausa. «A porta do staff fica à direita da cabine. Fala pro FRAMES que fui eu que mandei».`);
+      if (s.time < 270) return t(`ÆRIEL drinks half the bottle between cueing the next track, setting their energy drink aside. "Nobody brings the DJ water. Everyone thinks we run on shots or pure caffeine." A nod toward the side. "The staff door is right of the booth. FRAMES is spinning Sala 2 until 02:30 AM; after that he's backstage with the crate."`, `ÆRIEL se toma la mitad de la botella mientras cuea el siguiente track, dejando a un lado la lata de energética. «Nadie le trae agua al DJ. Todos creen que vivimos a punta de shots o pura cafeína». Señala con la cabeza. «La puerta de staff está a la derecha de la cabina. FRAMES pincha en Sala 2 hasta las 02:30 AM; después baja al backstage con el cajón».`, `A ÆRIEL bebe metade da garrafa enquanto prepara a próxima faixa, deixando o energético de lado. «Ninguém traz água pro DJ. Todo mundo acha que a gente vive de shot ou pura cafeína». Aponta com a cabeça. «A porta do staff fica à direita da cabine. O FRAMES toca na Sala 2 até 02:30 AM; depois ele desce pro backstage com o caixote».`);
+      return t(`ÆRIEL drinks half the bottle without taking a hand off the crossfader, pushing the energy drink can aside. "Nobody brings the DJ water. People think we run on shots or pure caffeine." A pause. "The staff door is right of the booth. Tell FRAMES I sent you."`, `ÆRIEL se toma la mitad de la botella sin soltar el crossfader, corriendo la lata de energética. «Nadie le trae agua al DJ. Creen que vivimos de shots o pura cafeína». Una pausa. «La puerta de staff está a la derecha de la cabina. Dile a FRAMES que te mando yo».`, `A ÆRIEL bebe metade da garrafa sem tirar a mão do crossfader, afastando a lata de energético. «Ninguém traz água pro DJ. Acham que a gente vive de shot ou pura cafeína». Uma pausa. «A porta do staff fica à direita da cabine. Fala pro FRAMES que fui eu que mandei».`);
     },
-    choices: [K('chill', t(`"Thanks."`, `«Gracias».`, `«Valeu».`), { free: true, next: null })]
+    choices: [K('chill', t(`"Thanks. Go crush the mix."`, `«Gracias. Dale con esa mezcla».`, `«Valeu. Manda ver na mix».`), { free: true, do: { soc: 2, fun: 2 }, next: null })]
   };
 
   R.nodes.thank = {
-    text: t(`ÆRIEL takes one headphone off. "The floor did the drop. I held the door." A look at the crowd, then at you. "Your people. Who's with you?"`, `ÆRIEL se saca un auricular. «La pista hizo el drop. Yo sostuve la puerta». Una mirada a la multitud, luego a ti. «Tu gente. ¿Quién está contigo?»`, `A ÆRIEL tira um fone. «A pista fez o drop. Eu segurei a porta». Um olhar pra multidão, depois pra você. «Sua galera. Quem tá com você?»`),
+    text: t(`ÆRIEL slides one headphone behind their ear, eyes still flicking between the waveform and the floor. "The crowd did the drop. I just held the tension." They take a quick sip of energy drink and look at you. "I've got a minute before the next blend — who's with you tonight?"`, `ÆRIEL se corre un auricular detrás de la oreja, sin dejar de mirar entre la pantalla y la pista. «La gente hizo el drop. Yo solo sostuve la tensión». Toma un sorbo rápido de energética y te mira. «Tengo un minuto antes de la próxima mezcla — ¿quién anda contigo esta noche?»`, `A ÆRIEL desliza um fone pra trás da orelha, sem parar de olhar entre a tela e a pista. «A pista fez o drop. Eu só segurei a tensão». Toma um gole rápido de energético e olha pra você. «Tenho um minuto antes da próxima virada — quem tá com você hoje?»`),
     next: 'rp_luisa_br'
   };
   /* one question per friend who is with you, in the same order every time */
   const ORDER = ['luisa', 'benjamin', 'fena'];
   const ASK = {
-    luisa: t(`"Luisa. What does she need from the last hour?"`, `«Luisa. ¿Qué necesita de la última hora?»`, `«Luisa. Do que ela precisa na última hora?»`),
-    benjamin: t(`"Benja. And him?"`, `«Benja. ¿Y él?»`, `«Benja. E ele?»`),
-    fena: t(`"Feña. And him?"`, `«Feña. ¿Y él?»`, `«Feña. E ele?»`)
+    luisa: t(`"Luisa. What does she need from the last hour? Give it to me quick."`, `«Luisa. ¿Qué necesita de la última hora? Dímelo rápido».`, `«Luisa. Do que ela precisa na última hora? Fala rápido».`),
+    benjamin: t(`"Benja. And him?" ÆRIEL checks the BPM on deck two.`, `«Benja. ¿Y él?» ÆRIEL revisa el BPM en el deck dos.`, `«Benja. E ele?» A ÆRIEL confere o BPM no deck dois.`),
+    fena: t(`"Feña. And him?" One hand stays on the low-end knob.`, `«Feña. ¿Y él?» Una mano sigue sobre el knob de graves.`, `«Feña. E ele?» Uma mão continua no knob de graves.`)
   };
   const SAY = {
     warm: t(`"Warm. A long chord."`, `«Cálido. Un acorde largo».`, `«Quente. Um acorde longo».`),
@@ -236,13 +242,13 @@
     R.nodes['rp_' + f] = {
       text: ASK[f],
       choices: MOODS.map(function (m) {
-        return K(m === 'wild' ? 'bold' : (m === 'soft' ? 'silent' : 'chill'), SAY[m], { do: { flag: ['told_' + f, 'told_' + f + '_' + m] }, next: nextBr });
-      }).concat([K('chill', t(`"I don't know."`, `«No sé».`, `«Não sei».`), { do: { flag: ['told_' + f, 'told_' + f + '_none'] }, next: nextBr })])
+        return K(m === 'wild' ? 'bold' : (m === 'soft' ? 'silent' : 'chill'), SAY[m], { do: { fun: 2, soc: 1, weird: -1, flag: ['told_' + f, 'told_' + f + '_' + m] }, next: nextBr });
+      }).concat([K('chill', t(`"I don't know."`, `«No sé».`, `«Não sei».`), { do: { fun: -2, soc: -2, weird: 3, flag: ['told_' + f, 'told_' + f + '_none'] }, next: nextBr })])
     };
   });
   R.nodes.rp_done = {
-    text: t(`"Noted. I'll know more at five." ÆRIEL puts the headphone back. "Go be where your people are."`, `«Anotado. Sabré más a las cinco». ÆRIEL se vuelve a poner el auricular. «Ve donde está tu gente».`, `«Anotado. Eu sei mais às cinco». A ÆRIEL põe o fone de volta. «Vai onde sua galera tá».`),
-    do: { flag: ['thanked_dj', 'resident_met'], fun: 3, soc: 3, quest: { q11: 'done', q12: 'active' } }
+    text: t(`"Noted. Thanks for keeping it brief — I'm right at the cue point." ÆRIEL drops the headphone back over their ear and brings the next channel up. "Go be with your people. I'll know more at five."`, `«Anotado. Gracias por ir al grano — justo entro en el cue». ÆRIEL se vuelve a poner el auricular y sube el canal siguiente. «Ve con tu gente. A las cinco vemos».`, `«Anotado. Valeu por ir direto ao ponto — tô bem na hora do cue». A ÆRIEL põe o fone de volta e sobe o próximo canal. «Vai lá com sua galera. Às cinco a gente vê».`),
+    do: { flag: ['thanked_dj', 'resident_met'], fun: 5, soc: 4, weird: -3, quest: { q11: 'done', q12: 'active' } }
   };
 
   /* ============================================================ 3. THE REQUEST LINE — FRAMES SHELL, backstage */

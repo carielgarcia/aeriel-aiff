@@ -16,7 +16,7 @@
     const a = d.nodes[from];
     if (!a || !Array.isArray(a.choices)) { console.warn('DEEP: ' + id + '.' + from + ' has no choice list'); return; }
     if (a.choices.some(function (c) { return c.__deep; })) return;
-    const c = K(spec.tone || 'ask', spec.label, { next: spec.first || 'd1', do: { time: spec.time || 6, soc: 1 }, __deep: true });
+    const c = K(spec.tone || 'ask', spec.label, { next: spec.first || 'd1', do: spec.do || { time: spec.time || 6, soc: 1 }, __deep: true });
     a.choices.unshift(c);
     Object.keys(spec.nodes).forEach(function (k) { d.nodes[k] = spec.nodes[k]; });
   };
@@ -243,15 +243,15 @@
     }
   });
   EM.DEEP('marga', {
-    tone: 'ask', label: t(`"Beyond the bladder: how are you?"`, `«Más allá de la vejiga: ¿cómo estás?»`, `«Fora a bexiga: como você tá?»`), nodes: {
+    tone: 'ask', label: t(`"Beyond the bladder: how are you?"`, `«Más allá de la vejiga: ¿cómo estás?»`, `«Fora a bexiga: como você tá?»`), do: { time: 6, soc: 1, weird: 1 }, nodes: {
       d1: {
-        text: t(`Marga stops bouncing. "Thrilled. I haven't stood in a queue like this in years. I'm forty-eight and the people in line are twenty-two and nobody has asked me what I do. It's the happiest I've been in ten years."`, `Marga deja de rebotar. «Feliz. Hace años que no hago una fila así. Tengo cuarenta y ocho y los de la fila tienen veintidós y nadie me ha preguntado a qué me dedico. Es lo más feliz que he estado en diez años».`, `A Marga para de pular. «Eufórica. Faz anos que eu não fico numa fila assim. Tenho quarenta e oito e o pessoal da fila tem vinte e dois e ninguém me perguntou o que eu faço. É a mais feliz que eu fico em dez anos».`),
+        text: t(`Marga stops bouncing. "Thrilled. I haven't gone out dancing like this in years. I'm forty-eight and the people in line are twenty-two and nobody has asked me what I do."`, `Marga deja de rebotar. «Feliz. Hace años que no salgo a bailar así. Tengo cuarenta y ocho y los de la fila tienen veintidós y nadie me ha preguntado a qué me dedico».`, `A Marga para de pular. «Eufórica. Faz anos que eu não saio pra dançar assim. Tenho quarenta e oito e o pessoal da fila tem vinte e dois e ninguém me perguntou o que eu faço».`),
         choices: [
-          K('care', t(`"Ten years is a long time to wait for this."`, `«Diez años es mucho para esperar esto».`, `«Dez anos é muito tempo pra esperar por isso».`), { next: 'd2' }),
+          K('care', t(`"Years without going out is a long time."`, `«Años sin salir es mucho».`, `«Anos sem sair é muito tempo».`), { next: 'd2' }),
           K('honest', t(`"What changed? Why tonight?"`, `«¿Qué cambió? ¿Por qué esta noche?»`, `«O que mudou? Por que hoje?»`), { next: 'd3' })
         ]
       },
-      d2: close('marga', t(`"It is." She smiles with half of her face. "I didn't know I'd been holding my breath. Don't tell anyone. Well. Tell the line."`, `«Lo es». Sonríe con la mitad de la cara. «No sabía que llevaba aguantando la respiración. No se lo digas a nadie. Bueno. Dísselo a la fila».`, `«É». Ela sorri com metade do rosto. «Eu não sabia que tava segurando a respiração. Não conta pra ninguém. Quer dizer. Conta pra fila».`)),
+      d2: close('marga', t(`"It is." She smiles with half of her face. "I didn't know I'd been holding my breath."`, `«Lo es». Sonríe con la mitad de la cara. «No sabía que llevaba aguantando la respiración».`, `«É». Ela sorri com metade do rosto. «Eu não sabia que tava segurando a respiração».`)),
       d3: close('marga', t(`"I stopped being polite about what I want," she says. "It's an unattractive discovery. I love it." She crosses her legs, uncrosses them, and says "go, go, you first, I've got my own thing to manage."`, `«Dejé de ser educada con lo que quiero», dice. «Es un descubrimiento poco atractivo. Me encanta». Cruza las piernas, las descruza y dice «ve, ve, tú primero, tengo lo mío que manejar».`, `«Parei de ser educada com o que eu quero», diz. «É uma descoberta pouco atraente. Eu adoro». Ela cruza as pernas, descruza e diz «vai, vai, você primeiro, eu tenho as minhas coisas pra lidar».`))
     }
   });
@@ -388,12 +388,12 @@
     }
   });
   EM.DEEP('mateo', {
-    tone: 'ask', label: t(`"How are you, honestly?"`, `«¿Cómo estás, de verdad?»`, `«Como você tá, de verdade?»`), nodes: {
+    tone: 'ask', label: t(`"How are you, honestly?"`, `«¿Cómo estás, de verdad?»`, `«Como você tá, de verdade?»`), do: { time: 6, soc: 2, weird: -3 }, nodes: {
       d1: {
         text: t(`Mateo's open hands do not move. "Ashamed. I made a mess two years ago and I've been trying to say it without asking him to carry it. I don't know how."`, `Las manos abiertas de Mateo no se mueven. «Avergonzado. Hice un desastre hace dos años y he intentado decirlo sin pedirle que lo cargue. No sé cómo».`, `As mãos abertas do Mateo não se mexem. «Envergonhado. Fiz uma bagunça faz dois anos e tenho tentado dizer sem pedir pra ele carregar. Não sei como».`),
         choices: [
-          K('honest', t(`"Say it once. Ask for nothing. Let him answer."`, `«Dilo una vez. No pidas nada. Que él responda».`, `«Diga uma vez. Não peça nada. Deixa ele responder».`), { next: 'd2' }),
-          K('care', t(`"Then tell him that. Not 'hi'."`, `«Entonces díselo así. No 'hola'».`, `«Então fala isso. Não 'oi'».`), { next: 'd3' })
+          K('honest', t(`"Say it once. Ask for nothing. Let him answer."`, `«Dilo una vez. No pidas nada. Que él responda».`, `«Diga uma vez. Não peça nada. Deixa ele responder».`), { do: { soc: -1, weird: -1 }, next: 'd2' }),
+          K('care', t(`"Then tell him that. Not 'hi'."`, `«Entonces díselo así. No 'hola'».`, `«Então fala isso. Não 'oi'».`), { do: { soc: -1, weird: -1 }, next: 'd3' })
         ]
       },
       d2: close('mateo', t(`"Once. No ask." He nods, several times, more to himself. "I can do that. I think I can."`, `«Una vez. Sin pedir». Asiente varias veces, más para sí. «Eso puedo. Creo que puedo».`, `«Uma vez. Sem pedir». Ele assente várias vezes, mais pra si. «Isso eu consigo. Acho que consigo».`)),

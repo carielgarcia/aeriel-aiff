@@ -120,11 +120,11 @@
     title: t('THE DARK ROOM', 'EL CUARTO OSCURO', 'A DARK ROOM'),
     desc: function (s) {
       const n = darkCount(s);
-      return t(`Benjamin and Fernando split off on purpose and asked you to explore the dark room (the door on the west side of the main floor). ${mk(s, 'dario_rules')} Get the rules from Dario at the curtain. ${n >= 2 ? '[X]' : '[ ]'} Talk to two people inside (${Math.min(n, 2)}/2). ${mk(s, 'regrouped')} Come out: your people are waiting on the main floor.`,
-        `Benjamin y Feña se separaron a propósito y te pidieron que explores el cuarto oscuro (la puerta del lado oeste de la pista principal). ${mk(s, 'dario_rules')} Pide las reglas a Dario en la cortina. ${n >= 2 ? '[X]' : '[ ]'} Habla con dos personas adentro (${Math.min(n, 2)}/2). ${mk(s, 'regrouped')} Sal: tu gente te espera en la pista principal.`,
-        `O Benjamin e o Fernando se separaram de propósito e pediram que você explore a dark room (a porta do lado oeste da pista principal). ${mk(s, 'dario_rules')} Pegue as regras com o Dario na cortina. ${n >= 2 ? '[X]' : '[ ]'} Converse com duas pessoas lá dentro (${Math.min(n, 2)}/2). ${mk(s, 'regrouped')} Saia: sua galera espera na pista principal.`);
+      return t(`Out of curiosity — or just to step away from the strobes — you decide to check out the dark room behind the black curtain on the west side of the main floor. ${mk(s, 'dario_rules')} Talk to Dario at the curtain. ${n >= 1 ? '[X]' : '[ ]'} Follow your curiosity inside. ${mk(s, 'regrouped')} Meet Benja and Feña back on the main floor when you're ready.`,
+        `Por curiosidad — o simplemente para salir un rato de las luces — decides asomarte al cuarto oscuro detrás de la cortina negra, en el lado oeste de la pista principal. ${mk(s, 'dario_rules')} Habla con Dario en la cortina. ${n >= 1 ? '[X]' : '[ ]'} Explora adentro a tu ritmo. ${mk(s, 'regrouped')} Reencuéntrate con Benja y Feña en la pista cuando quieras.`,
+        `Por curiosidade — ou só pra sair um pouco das luzes — você decide entrar na dark room atrás da cortina preta, no lado oeste da pista principal. ${mk(s, 'dario_rules')} Fale com o Dario na cortina. ${n >= 1 ? '[X]' : '[ ]'} Explore lá dentro no seu ritmo. ${mk(s, 'regrouped')} Reencontre o Benja e o Feña na pista quando quiser.`);
     },
-    doneText: t(`You came out of the dark with a story you can tell, and your people were waiting.`, `Saliste de la oscuridad con una historia para contar, y tu gente te esperaba.`, `Você saiu do escuro com uma história pra contar, e sua galera estava esperando.`)
+    doneText: t(`You followed your curiosity into the dark and came back out to your people.`, `Seguiste tu curiosidad en lo oscuro y volviste con tu gente.`, `Você seguiu sua curiosidade no escuro e voltou pra sua galera.`)
   };
   (function () {
     const old = EM.QUESTS, ordered = {};
@@ -137,9 +137,9 @@
   const obj0 = story.objective;
   story.objective = function (s) {
     if (s.quests.q9 !== 'active' && s.quests.q8d === 'active') {
-      if (!s.flags.dario_rules) return t('Go to the dark room: the door on the west side of the main floor. Dario gives you the rules.', 'Ve al cuarto oscuro: la puerta del lado oeste de la pista principal. Dario te da las reglas.', 'Vá à dark room: a porta do lado oeste da pista principal. O Dario te passa as regras.');
-      if (!s.flags.dark_explored) return t('Explore the dark room: talk to two people inside (' + Math.min(darkCount(s), 2) + '/2).', 'Explora el cuarto oscuro: habla con dos personas adentro (' + Math.min(darkCount(s), 2) + '/2).', 'Explore a dark room: converse com duas pessoas lá dentro (' + Math.min(darkCount(s), 2) + '/2).');
-      return t('Come out of the dark room. Benjamin and Fernando are waiting on the main floor.', 'Sal del cuarto oscuro. Benjamin y Feña te esperan en la pista principal.', 'Saia da dark room. O Benjamin e o Fernando esperam na pista principal.');
+      if (!s.flags.dario_rules) return t('Follow the black curtain on the west side of the main floor into the dark room. Talk to Dario.', 'Cruza la cortina negra en el lado oeste de la pista hacia el cuarto oscuro. Habla con Dario.', 'Atravesse a cortina preta no lado oeste da pista pra dark room. Fale com o Dario.');
+      if (!s.flags.dark_explored) return t('Explore the dark room at your own pace.', 'Explora el cuarto oscuro a tu ritmo.', 'Explore a dark room no seu ritmo.');
+      return t('Head back to the main floor whenever you\'re ready to rejoin Benja and Feña.', 'Vuelve a la pista principal cuando quieras reencontrarte con Benja y Feña.', 'Volte pra pista principal quando quiser reencontrar o Benja e o Feña.');
     }
     return obj0(s);
   };
@@ -167,12 +167,12 @@
     who: 'benjamin', role: t('YOUR PEOPLE', 'TU GENTE', 'SUA GALERA'), forced: true, start: 'a', nodes: {
       a: {
         text: [
-          t(`BENJA, hand up, opening a meeting: "We are splitting up. Openly. On purpose. I'm announcing it so nobody has to find us by accident."`, `BENJA, con la mano en alto como quien abre una reunión: «Nos separamos. Abiertamente. A propósito. Lo anuncio para que nadie tenga que encontrarnos por accidente».`, `O BENJA, de mão erguida como quem abre uma reunião: «A gente vai se separar. Abertamente. De propósito. Tô anunciando pra ninguém ter que nos achar por acidente».`),
-          t(`FEÑA, glowing and trying not to: "You take the dark room. Somebody has to, and it should be someone who asks first. We'll hold the wall out here, and we'll be right here when you come out." He looks across the floor at the black curtain. "I'm not jealous. I'm monitoring."`, `FEÑA, radiante y tratando de que no se note: «Tú te encargas del cuarto oscuro. Alguien tiene que ir y mejor que sea alguien que pregunta primero. Nosotros sostenemos la pared aquí afuera, y aquí estaremos cuando salgas». Mira hacia la cortina negra al otro lado de la pista. «No estoy celoso. Estoy monitoreando».`, `O FEÑA, radiante e tentando disfarçar: «Você cuida da dark room. Alguém tem que ir e melhor que seja alguém que pergunta primeiro. A gente segura a parede aqui fora, e vai tá aqui quando você sair». Ele olha pra cortina preta do outro lado da pista. «Não tô com ciúme. Tô monitorando».`)
+          t(`BENJA, catching his breath after the drop: "I want to stay on this floor a bit longer, and Feña wants some air by the side wall."`, `BENJA, recuperando el aire después del drop: «Yo quiero quedarme otro rato en esta pista, y Feña quiere respirar un poco junto a la pared».`, `O BENJA, recuperando o fôlego depois do drop: «Eu quero ficar mais um pouco nessa pista, e o Feña quer respirar um pouco perto da parede».`),
+          t(`FEÑA nods toward the black curtain on the west side. "You've been looking over there all night. Go see what the dark room feels like, take your time. We'll catch up on the floor after."`, `FEÑA señala con la cabeza la cortina negra del lado oeste. «Llevas toda la noche mirando para allá. Ve a ver qué se siente el cuarto oscuro, tómate tu tiempo. Nos juntamos después en la pista».`, `O FEÑA aponta com a cabeça pra cortina preta do lado oeste. «Você tá olhando pra lá a noite toda. Vai ver como é a dark room, sem pressa. A gente se encontra depois na pista».`)
         ],
         choices: [
-          K('care', t(`"Go. I'll report back."`, `«Vayan. Les cuento al salir».`, `«Podem ir. Eu conto quando sair».`), { free: true, do: { bond: { benjamin: 1, fena: 1 } }, call: 'split_go', next: null }),
-          K('joke', t(`"Reconnaissance. Respect."`, `«Reconocimiento. Respeto».`, `«Reconhecimento. Respeito».`), { free: true, do: { fun: 3 }, call: 'split_go', next: null })
+          K('care', t(`"Good idea. See you on the floor in a bit."`, `«Buena idea. Nos vemos en la pista en un rato».`, `«Boa ideia. A gente se vê na pista daqui a pouco».`), { free: true, do: { soc: 2, fun: 2, weird: -2, bond: { benjamin: 1, fena: 1 } }, call: 'split_go', next: null }),
+          K('joke', t(`"Curiosity wins. Don't miss me too much."`, `«Gana la curiosidad. No me extrañen demasiado».`, `«A curiosidade venceu. Não sintam muita saudade».`), { free: true, do: { fun: 4, soc: 1 }, call: 'split_go', next: null })
         ]
       }
     }
@@ -182,16 +182,16 @@
     s.party = s.party.filter(function (x) { return x !== 'benjamin' && x !== 'fena'; });
     s.away.benjamin = 'main'; s.away.fena = 'main';
     s.flags.split_dark = true;
-    U.toast({ icon: 'exclam', kind: 'info', ms: 6500, text: t(`NEW OBJECTIVE: the dark room. The door is on the west side of the main floor.`, `NUEVO OBJETIVO: el cuarto oscuro. La puerta está en el lado oeste de la pista principal.`, `NOVO OBJETIVO: a dark room. A porta fica no lado oeste da pista principal.`) });
+    U.toast({ icon: 'exclam', kind: 'info', ms: 6500, text: t(`You feel drawn to the black curtain on the west side of the main floor.`, `Te llama la atención la cortina negra en el lado oeste de la pista principal.`, `Você sente curiosidade pela cortina preta no lado oeste da pista principal.`) });
   };
   D.dark_wait_benjamin = {
-    who: 'benjamin', role: t('HOLDING THE WALL', 'SOSTENIENDO LA PARED', 'SEGURANDO A PAREDE'), start: 'a', nodes: {
-      a: { text: t(`BENJA is leaning on the wall exactly where he said he would. "Why are you here? The dark room is over there. We are performing 'holding the wall'. Report back!"`, `BENJA está apoyado en la pared justo donde dijo que estaría. «¿Qué haces aquí? El cuarto oscuro está allá. Estamos haciendo 'sostener la pared'. ¡Informa luego!»`, `O BENJA tá encostado na parede exatamente onde disse que estaria. «Por que você tá aqui? A dark room é lá. A gente tá fazendo 'segurar a parede'. Volta e conta!»`), choices: [K('chill', t(`"On my way."`, `«Voy».`, `«Já vou».`), { free: true, next: null })] }
+    who: 'benjamin', role: t('ON THE FLOOR', 'EN LA PISTA', 'NA PISTA'), start: 'a', nodes: {
+      a: { text: t(`BENJA is swaying to the kick. "Still haven't gone behind the curtain? Go check it out whenever you feel like it, we're good here."`, `BENJA se mueve al ritmo del bombo. «¿Todavía no pasas la cortina? Anda cuando te den ganas, nosotros estamos bien acá».`, `O BENJA balança no ritmo do bumbo. «Ainda não passou da cortina? Vai lá quando der vontade, a gente tá bem aqui».`), choices: [K('chill', t(`"Maybe in a minute."`, `«En un rato quizás».`, `«Daqui a pouco talvez».`), { free: true, do: { soc: 1 }, next: null })] }
     }
   };
   D.dark_wait_fena = {
-    who: 'fena', role: t('HOLDING THE WALL', 'SOSTENIENDO LA PARED', 'SEGURANDO A PAREDE'), start: 'a', nodes: {
-      a: { text: t(`FEÑA holds the wall with both hands and great dignity. "Go. I'm fine. I'm absolutely fine. I'm… monitoring the curtain from here."`, `FEÑA sostiene la pared con las dos manos y mucha dignidad. «Ve. Estoy bien. Estoy perfectamente bien. Estoy… monitoreando la cortina desde aquí».`, `O FEÑA segura a parede com as duas mãos e muita dignidade. «Vai. Eu tô bem. Tô absolutamente bem. Tô… monitorando a cortina daqui».`), choices: [K('chill', t(`"On my way."`, `«Voy».`, `«Já vou».`), { free: true, next: null })] }
+    who: 'fena', role: t('TAKING A BREATHER', 'TOMANDO AIRE', 'TOMANDO AR'), start: 'a', nodes: {
+      a: { text: t(`FEÑA leans against the cool wall, smiling. "No rush. Go wander behind the curtain if you're curious."`, `FEÑA se apoya contra la pared fresca, sonriendo. «Sin apuro. Date una vuelta por detrás de la cortina si te da curiosidad».`, `O FEÑA encosta na parede fresca, sorrindo. «Sem pressa. Dá uma volta atrás da cortina se tiver curiosidade».`), choices: [K('chill', t(`"Thanks. See you in a bit."`, `«Gracias. Nos vemos en un rato».`, `«Valeu. Até já».`), { free: true, do: { soc: 1 }, next: null })] }
     }
   };
   const REGROUP = { join: ['benjamin', 'fena'], quest: { q8d: 'done', q10: 'active' }, at: 400, flag: 'regrouped' };
@@ -199,13 +199,13 @@
     who: 'benjamin', role: t('YOUR PEOPLE', 'TU GENTE', 'SUA GALERA'), forced: true, start: 'a', nodes: {
       a: {
         text: [
-          t(`BENJA springs off the wall. "You're out! Did you see anything? You don't have to say. You can say."`, `BENJA se despega de la pared de un salto. «¡Saliste! ¿Viste algo? No tienes que contar. Puedes contar».`, `O BENJA desgruda da parede num pulo. «Você saiu! Viu alguma coisa? Não precisa contar. Pode contar».`),
-          t(`FEÑA, right behind him: "Tell us nothing. Tell us everything. Tell us what it felt like."`, `FEÑA, justo detrás: «No nos cuentes nada. Cuéntanos todo. Cuéntanos cómo se sintió».`, `O FEÑA, logo atrás: «Não conta nada. Conta tudo. Conta como foi».`)
+          t(`BENJA spots you coming out from behind the curtain. "There you are! You look… warmer."`, `BENJA te ve salir de detrás de la cortina. «¡Ahí estás! Te ves… con otro color».`, `O BENJA te vê saindo de trás da cortina. «Aí está você! Você parece… mais quente».`),
+          t(`FEÑA smiles, curious. "Only share whatever you want to share. How was it in there?"`, `FEÑA sonríe, curioso. «Cuenta solo lo que quieras contar. ¿Cómo estuvo allá adentro?»`, `O FEÑA sorri, curioso. «Conta só o que quiser contar. Como foi lá dentro?»`)
         ],
         choices: [
-          K('honest', t(`"Quiet, and careful. They ask first. All of it."`, `«Tranquilo y cuidadoso. Preguntan primero. Todo».`, `«Quieto e cuidadoso. Perguntam primeiro. Tudo».`), { free: true, do: Object.assign({ soc: 3, fun: 2 }, REGROUP), next: null }),
-          K('joke', t(`"I'm not allowed to say. Dario made me promise."`, `«No puedo decirlo. Dario me hizo prometer».`, `«Não posso dizer. O Dario me fez prometer».`), { free: true, do: Object.assign({ fun: 4 }, REGROUP), next: null }),
-          K('care', t(`"You'd both like it. Slowly. When you're ready."`, `«A los dos les gustaría. Despacio. Cuando estén listos».`, `«Vocês dois iam gostar. Devagar. Quando estiverem prontos».`), { free: true, do: Object.assign({ soc: 2, bond: { benjamin: 1, fena: 1 } }, REGROUP), next: null })
+          K('honest', t(`"Intense, slow, and every touch started with a yes."`, `«Intenso, lento, y cada roce empezaba con un sí».`, `«Intenso, devagar, e cada toque começava com um sim».`), { free: true, do: Object.assign({ soc: 5, fun: 4, weird: -3 }, REGROUP), next: null }),
+          K('joke', t(`"Let's just say my pulse isn't back to normal yet."`, `«Digamos que todavía no me baja el pulso».`, `«Digamos que meu pulso ainda não voltou ao normal».`), { free: true, do: Object.assign({ fun: 6, soc: 2 }, REGROUP), next: null }),
+          K('care', t(`"You'd both like it. Gently, when you want it."`, `«A los dos les gustaría. Suave, cuando tengan ganas».`, `«Vocês dois iam gostar. Com calma, quando tiverem vontade».`), { free: true, do: Object.assign({ soc: 4, fun: 3, care: 1, bond: { benjamin: 1, fena: 1 } }, REGROUP), next: null })
         ]
       }
     }
@@ -221,9 +221,9 @@
     const s = EM.state; if (!s || s.ended) return;
     if (s.flags.split_pending && !U.D && U.mode === 'play') { s.flags.split_pending = false; U.startDialogue('split_dark', { npc: 'benjamin' }); return; }
     if (s.quests.q8d === 'active') {
-      if (s.flags.dario_rules && !s.flags.dark_explored && darkCount(s) >= 2) {
+      if (s.flags.dario_rules && !s.flags.dark_explored && (darkCount(s) >= 1 || s.flags.dr_intimate)) {
         s.flags.dark_explored = true;
-        U.toast({ icon: 'star', kind: 'good', ms: 6500, text: t(`You have seen the dark room. Benjamin and Fernando are waiting on the main floor.`, `Ya conoces el cuarto oscuro. Benjamin y Feña te esperan en la pista principal.`, `Você conheceu a dark room. O Benjamin e o Fernando esperam na pista principal.`) });
+        U.toast({ icon: 'star', kind: 'good', ms: 6500, text: t(`You explored the dark room. Rejoin Benja and Feña on the main floor when you're ready.`, `Exploraste el cuarto oscuro. Vuelve con Benja y Feña a la pista cuando quieras.`, `Você explorou a dark room. Volte pro Benja e pro Feña na pista quando quiser.`) });
       }
       if (s.flags.dark_regroup_pending && s.zone === 'main' && !U.D && U.mode === 'play') { s.flags.dark_regroup_pending = false; U.startDialogue('dark_regroup', { npc: 'benjamin' }); }
       /* if the roof opens first, they find their own way up */
@@ -403,7 +403,7 @@
     D.need_luisa.nodes.tell = {
       text: t(`LUISA, smiling without stopping: "You got me to the toilet in time. I owe you one, no dance needed. What I need from the last hour: warm. A long chord. Nothing sudden."`, `LUISA, sonriendo sin detenerse: «Me llevaste al baño a tiempo. Te debo una, sin baile. Lo que necesito de la última hora: cálido. Un acorde largo. Nada brusco».`, `A LUISA, sorrindo sem parar: «Você me levou ao banheiro a tempo. Te devo uma, sem dança. O que eu preciso da última hora: quente. Um acorde longo. Nada brusco».`),
       choices: [
-        K('care', t(`"Warm, a long chord. Got it."`, `«Cálido, un acorde largo. Entendido».`, `«Quente, um acorde longo. Entendi».`), { do: { flag: ['need_done_luisa', 'learned_luisa', 'luisa_owes_paid'], fun: 4, bond: { luisa: 1 } }, call: 'v22_q10check', next: null })
+        K('care', t(`"Warm, a long chord. Got it."`, `«Cálido, un acorde largo. Entendido».`, `«Quente, um acorde longo. Entendi».`), { do: { flag: ['need_done_luisa', 'learned_luisa', 'luisa_owes_paid'], fun: 4, soc: 2, weird: -2, bond: { luisa: 1 } }, call: 'v22_q10check', next: null })
       ]
     };
     D.need_luisa.nodes.a.choices.splice(1, 0, K('care', t(`"You owe me one from the toilets. Tell me without the dance."`, `«Me debes una de los baños. Dímelo sin bailar».`, `«Você me deve uma do banheiro. Me fala sem dançar».`), { req: function (s) { return !!s.flags.luisa_owes && !s.flags.luisa_owes_paid; }, free: true, next: 'tell' }));
@@ -516,7 +516,7 @@
   [D.nuri, D.nuri_after].forEach(function (d) {
     if (!d) return;
     d.nodes.safety = { text: SAFE.text, once: true, do: { soc: 2, flag: 'isi_safety' }, next: 'a' };
-    d.nodes.a.choices.splice(1, 0, K('ask', t(`"Is it okay to take more, or to drink with it?"`, `«¿Está bien tomar más, o tomar alcohol con eso?»`, `«Pode tomar mais, ou beber junto?»`), { free: true, next: 'safety' }));
+    d.nodes.a.choices.splice(1, 0, K('ask', t(`"Is it okay to take more, or to drink with it?"`, `«¿Está bien tomar más, o tomar alcohol con eso?»`, `«Pode tomar mais, ou beber junto?»`), { do: { soc: -1, weird: -2 }, free: true, next: 'safety' }));
   });
   if (story.morningRefs) {
     const R = story.morningRefs;

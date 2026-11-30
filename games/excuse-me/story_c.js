@@ -61,9 +61,9 @@
       a: {
         text: T('"Hi. Water on the left, notebook on the right, nobody takes names. What are we doing?" Isi\'s vest has a cross on it. Her voice sounds tired and completely sincere.', '«Hola. Agua a la izquierda, cuaderno a la derecha, nadie anota nombres. ¿Qué hacemos?» El chaleco de Isi tiene una cruz. Su voz suena cansada y completamente sincera.', '«Oi. Água à esquerda, caderno à direita, ninguém anota nome. O que a gente vai fazer?» O colete da Isi tem uma cruz. A voz dela soa cansada e completamente sincera.'),
         choices: [
-          { tone: 'honest', t: T('"A friend has a pill. We want it looked at."', '«Un amigo tiene una pastilla. Queremos que la miren».', '«Um amigo tem um comprimido. A gente quer que seja olhado».'), req: function (s) { return s.flags.pill_known && !s.pill.taken && !s.pill.binned && !s.pill.tested && s.party.indexOf('benjamin') !== -1; }, next: 'bring' },
-          { tone: 'ask', t: T('"How does the table work?"', '«¿Cómo funciona la mesa?»', '«Como funciona a mesa?»'), next: 'explain' },
-          { tone: 'chill', t: T('"Just need a minute and some water."', '«Solo necesito un minuto y algo de agua».', '«Só preciso de um minuto e de água».'), do: { soc: 3, hp: 2 }, next: null, react: T('"Take as long as you need. The mattresses are for everyone."', '«Tómate el tiempo que necesites. Los colchones son para todos».', '«Fique o tempo que precisar. Os colchões são pra todo mundo».') }
+          { tone: 'honest', t: T('"A friend has a pill. We want it looked at."', '«Un amigo tiene una pastilla. Queremos que la miren».', '«Um amigo tem um comprimido. A gente quer que seja olhado».'), req: function (s) { return s.flags.pill_known && !s.pill.taken && !s.pill.binned && !s.pill.tested && s.party.indexOf('benjamin') !== -1; }, do: { soc: -1, hp: 5, weird: -5 }, next: 'bring' },
+          { tone: 'ask', t: T('"How does the table work?"', '«¿Cómo funciona la mesa?»', '«Como funciona a mesa?»'), do: { soc: -1, weird: -1 }, next: 'explain' },
+          { tone: 'chill', t: T('"Just need a minute and some water."', '«Solo necesito un minuto y algo de agua».', '«Só preciso de um minuto e de água».'), do: { soc: 3, hp: 10 }, next: null, react: T('"Take as long as you need. The mattresses are for everyone."', '«Tómate el tiempo que necesites. Los colchones son para todos».', '«Fique o tempo que precisar. Os colchões são pra todo mundo».') }
         ]
       },
       explain: {
@@ -80,8 +80,8 @@
           T(`BENJA: "A guy in the queue outside. Said MDMA. Nice jacket." Isi nods without judgement. "I scrape a little off. It's destroyed in the test, so there's less. Still want it done?"`, `BENJA: «Un tipo en la fila de afuera. Dijo MDMA. Linda chaqueta». Isi asiente sin juzgar. «Raspo un poco. Se destruye en la prueba, así que queda menos. ¿Sigues queriendo hacerlo?»`, `BENJA: «Um cara na fila lá fora. Disse que era MDMA. Jaqueta bonita». A Isi assente sem julgar. «Eu raspo um pouco. Ele é destruído no teste, então sobra menos. Ainda quer fazer?»`)
         ],
         choices: [
-          { tone: 'yes', t: T('"Do it."', '«Hazlo».', '«Faça».'), call: 'run_test', next: null, free: true },
-          { tone: 'no', t: T('"Let me think."', '«Déjame pensar».', '«Deixa eu pensar».'), next: null, free: true }
+          { tone: 'yes', t: T('"Do it."', '«Hazlo».', '«Faça».'), call: 'run_test', do: { hp: 1, weird: -1 }, next: null, free: true },
+          { tone: 'no', t: T('"Let me think."', '«Déjame pensar».', '«Deixa eu pensar».'), do: { soc: -2, weird: 1 }, next: null, free: true }
         ]
       }
     }
@@ -101,7 +101,7 @@
         choices: [
           { tone: 'care', t: T('"I\'m okay. Just checking in."', '«Estoy bien. Solo paso a saludar».', '«Tô bem. Só passei pra dar um oi».'), do: { soc: 4 }, next: null },
           { tone: 'honest', t: T('"I\'m not feeling right. Can I sit?"', '«No me siento bien. ¿Puedo sentarme?»', '«Não tô me sentindo bem. Posso sentar?»'), req: function (s) { return !!s.pill.taken || s.stats.hp < 50 || s.drinks >= 3; }, do: { care: 1, hp: 8, soc: 8, time: 20 }, next: null, react: T('Isi doesn\'t flinch. "Of course. Here." A cup of water, a blanket, a mattress. Nobody looks at you like you did anything wrong.', 'Isi no se inmuta. «Claro. Toma». Un vaso de agua, una manta, un colchón. Nadie te mira como si hubieras hecho algo malo.', 'A Isi nem pisca. «Claro. Toma». Um copo d\'água, um cobertor, um colchão. Ninguém te olha como se você tivesse feito algo errado.') },
-          { tone: 'water', t: T('Fill my bottle.', 'Llenar mi botella.', 'Encher minha garrafa.'), req: function (s) { return s.items.water < 3; }, do: { item: { water: 1 } }, next: null, free: true }
+          { tone: 'water', t: T('Fill my bottle.', 'Llenar mi botella.', 'Encher minha garrafa.'), req: function (s) { return s.items.water < 3; }, do: { item: { water: 1 }, hp: 3, weird: -2 }, next: null, free: true }
         ]
       }
     }
@@ -141,28 +141,28 @@
         who: 'benjamin',
         text: T('BENJA, breathless: "It\'s REAL. It\'s the REAL thing. Can we? Please can we?" Luisa is watching you. Feña has retreated half a step toward the water.', 'BENJA, sin aire: «Es REAL. Es la COSA REAL. ¿Podemos? ¿Por favor podemos?» Luisa te mira. Feña retrocedió medio paso hacia el agua.', 'BENJA, sem fôlego: «É REAL. É a COISA REAL. A gente pode? Por favor, a gente pode?» A Luisa te olha. O Feña recuou meio passo em direção à água.'),
         choices: [
-          { tone: 'yes', t: T('"Okay. Together. Slowly."', '«Bueno. Juntos. Despacio».', '«Tá. Juntos. Devagar».'), do: { bond: { benjamin: 1, luisa: 1 }, flag: ['benjamin_took', 'luisa_took', 'fena_declined'] }, call: 'pill_take', next: 'end' },
-          { tone: 'care', t: T('"A small piece each. Then we wait and drink water."', '«Un pedacito cada uno. Después esperamos y tomamos agua».', '«Um pedacinho cada um. Depois a gente espera e bebe água».'), do: { bond: { benjamin: 1, luisa: 1 }, flag: ['benjamin_took', 'luisa_took', 'fena_declined', 'pill_careful'] }, call: 'pill_take_careful', next: 'end' },
-          { tone: 'no', t: T('"Not for me tonight. You do you."', '«Esta noche no para mí. Tú haz lo tuyo».', '«Hoje não pra mim. Faça o que quiser».'), do: { flag: ['benjamin_took', 'fena_declined', 'pill_skipped'] }, next: 'end', react: T('Benja takes his without ceremony and hugs you for allowing him to. It is a good hug.', 'Benja toma la suya sin ceremonia y te abraza por dejarlo. Es un buen abrazo.', 'O Benja toma o dele sem cerimônia e te abraça por deixar. É um bom abraço.') },
-          { tone: 'care', t: T('"Let\'s bin it. Tonight is already good."', '«Tirémosla. Esta noche ya está buena».', '«Vamos jogar fora. A noite já tá boa».'), next: 'bin_try' }
+          { tone: 'yes', t: T('"Okay. Together. Slowly."', '«Bueno. Juntos. Despacio».', '«Tá. Juntos. Devagar».'), do: { fun: 4, soc: 1, hp: -4, weird: 3, bond: { benjamin: 1, luisa: 1 }, flag: ['benjamin_took', 'luisa_took', 'fena_declined'] }, call: 'pill_take', next: 'end' },
+          { tone: 'care', t: T('"A small piece each. Then we wait and drink water."', '«Un pedacito cada uno. Después esperamos y tomamos agua».', '«Um pedacinho cada um. Depois a gente espera e bebe água».'), do: { fun: 3, soc: 2, hp: -2, weird: -1, bond: { benjamin: 1, luisa: 1 }, flag: ['benjamin_took', 'luisa_took', 'fena_declined', 'pill_careful'] }, call: 'pill_take_careful', next: 'end' },
+          { tone: 'no', t: T('"Not for me tonight. You do you."', '«Esta noche no para mí. Tú haz lo tuyo».', '«Hoje não pra mim. Faça o que quiser».'), do: { soc: 1, hp: 2, weird: -3, flag: ['benjamin_took', 'fena_declined', 'pill_skipped'] }, next: 'end', react: T('Benja takes his without ceremony and hugs you for allowing him to. It is a good hug.', 'Benja toma la suya sin ceremonia y te abraza por dejarlo. Es un buen abrazo.', 'O Benja toma o dele sem cerimônia e te abraça por deixar. É um bom abraço.') },
+          { tone: 'care', t: T('"Let\'s bin it. Tonight is already good."', '«Tirémosla. Esta noche ya está buena».', '«Vamos jogar fora. A noite já tá boa».'), do: { soc: 1, hp: 4, weird: -4 }, next: 'bin_try' }
         ]
       },
       decide_mix: {
         who: 'benjamin',
         text: T(`BENJA: "…Mixed. But it still has the good thing in it? Right? RIGHT?" He turns the pill over in his palm.`, `BENJA: «…Mezclada. Pero igual tiene lo bueno, ¿no? ¿¡NO!?» Da vuelta la pastilla en la palma.`, `BENJA: «…Misturado. Mas ainda tem a parte boa, né? NÉ?» Ele vira o comprimido na palma da mão.`),
         choices: [
-          { tone: 'care', t: T('"It isn\'t what you were told. It isn\'t worth it."', '«No es lo que te dijeron. No vale la pena».', '«Não é o que te disseram. Não vale a pena».'), next: 'bin_try' },
-          { tone: 'yes', t: T('"…A small piece. We wait."', '«…Un pedacito. Esperamos».', '«…Um pedacinho. A gente espera».'), do: { weird: 0, flag: ['benjamin_took', 'pill_careful'], bond: { benjamin: 1 } }, call: 'pill_take_careful', next: 'end' },
-          { tone: 'yes', t: T('"Full send."', '«Con todo».', '«Com tudo».'), do: { flag: ['benjamin_took', 'luisa_took'] }, call: 'pill_take', next: 'end', react: T('Luisa looks at you, then at the pill, then at her own hands. She does not take any. She takes your elbow instead. "Okay. I\'m with you."', 'Luisa te mira a ti, luego a la pastilla, luego a sus manos. No toma nada. Te toma del codo. «Ok. Estoy contigo».', 'A Luisa olha pra você, depois pro comprimido, depois pras próprias mãos. Não toma nada. Segura seu cotovelo. «Tá. Tô com você».') },
-          { tone: 'no', t: T('"I\'m out. You decide."', '«Yo me bajo. Decide tú».', '«Eu fora. Você decide».'), do: { flag: ['benjamin_took', 'pill_skipped'] }, next: 'end', react: T('Benja looks at you with a face you will remember. Then he swallows it. "It\'s my night." You hold his shoulders for a second. That is all you can do.', 'Benja te mira con una cara que vas a recordar. Luego se la traga. «Es mi noche». Le sostienes los hombros un segundo. Es todo lo que puedes hacer.', 'O Benja te olha com um rosto de que você vai se lembrar. Depois engole. «É minha noite». Você segura os ombros dele por um segundo. É tudo o que pode fazer.') }
+          { tone: 'care', t: T('"It isn\'t what you were told. It isn\'t worth it."', '«No es lo que te dijeron. No vale la pena».', '«Não é o que te disseram. Não vale a pena».'), do: { soc: -1, hp: 5, weird: -5 }, next: 'bin_try' },
+          { tone: 'yes', t: T('"…A small piece. We wait."', '«…Un pedacito. Esperamos».', '«…Um pedacinho. A gente espera».'), do: { fun: 2, hp: -3, weird: 2, flag: ['benjamin_took', 'pill_careful'], bond: { benjamin: 1 } }, call: 'pill_take_careful', next: 'end' },
+          { tone: 'yes', t: T('"Full send."', '«Con todo».', '«Com tudo».'), do: { fun: 4, soc: -2, hp: -6, weird: 5, flag: ['benjamin_took', 'luisa_took'] }, call: 'pill_take', next: 'end', react: T('Luisa looks at you, then at the pill, then at her own hands. She does not take any. She takes your elbow instead. "Okay. I\'m with you."', 'Luisa te mira a ti, luego a la pastilla, luego a sus manos. No toma nada. Te toma del codo. «Ok. Estoy contigo».', 'A Luisa olha pra você, depois pro comprimido, depois pras próprias mãos. Não toma nada. Segura seu cotovelo. «Tá. Tô com você».') },
+          { tone: 'no', t: T('"I\'m out. You decide."', '«Yo me bajo. Decide tú».', '«Eu fora. Você decide».'), do: { soc: -1, hp: 3, weird: -3, flag: ['benjamin_took', 'pill_skipped'] }, next: 'end', react: T('Benja looks at you with a face you will remember. Then he swallows it. "It\'s my night." You hold his shoulders for a second. That is all you can do.', 'Benja te mira con una cara que vas a recordar. Luego se la traga. «Es mi noche». Le sostienes los hombros un segundo. Es todo lo que puedes hacer.', 'O Benja te olha com um rosto de que você vai se lembrar. Depois engole. «É minha noite». Você segura os ombros dele por um segundo. É tudo o que pode fazer.') }
         ]
       },
       decide_fake: {
         who: 'benjamin',
         text: T('BENJA: "…So I paid for nothing. I paid for NOTHING." He looks at the pill, offended on the pill\'s behalf.', 'BENJA: «…O sea que pagué por nada. Pagué por NADA». Mira la pastilla, ofendido en nombre de la pastilla.', 'BENJA: «…Então eu paguei por nada. Paguei por NADA». Ele olha o comprimido, ofendido em nome do comprimido.'),
         choices: [
-          { tone: 'care', t: T('"Bin it. You got a free lesson."', '«Tírala. Te llevas una lección gratis».', '«Joga fora. Você ganhou uma lição de graça».'), next: 'bin_try' },
-          { tone: 'joke', t: T('"Keep it as a lucky charm?"', '«¿Guárdala como amuleto?»', '«Guarda como amuleto?»'), do: { fun: 2, flag: ['benjamin_took', 'benjamin_pocketed'] }, next: 'end', react: T('He kisses it, pockets it, and walks off humming. You have a bad feeling about the word "lucky".', 'La besa, se la guarda y se va tarareando. Tienes un mal presentimiento sobre la palabra «amuleto».', 'Ele beija, guarda e sai cantarolando. Você tem um mau pressentimento sobre a palavra «amuleto».') },
+          { tone: 'care', t: T('"Bin it. You got a free lesson."', '«Tírala. Te llevas una lección gratis».', '«Joga fora. Você ganhou uma lição de graça».'), do: { soc: -1, hp: 5, weird: -5 }, next: 'bin_try' },
+          { tone: 'joke', t: T('"Keep it as a lucky charm?"', '«¿Guárdala como amuleto?»', '«Guarda como amuleto?»'), do: { fun: 2, weird: 1, flag: ['benjamin_took', 'benjamin_pocketed'] }, next: 'end', react: T('He kisses it, pockets it, and walks off humming. You have a bad feeling about the word "lucky".', 'La besa, se la guarda y se va tarareando. Tienes un mal presentimiento sobre la palabra «amuleto».', 'Ele beija, guarda e sai cantarolando. Você tem um mau pressentimento sobre a palavra «amuleto».') },
           { tone: 'yes', t: T('"Let\'s find out what it does."', '«Averigüemos qué hace».', '«Vamos descobrir o que faz».'), do: { flag: ['benjamin_took'], weird: 0 }, call: 'pill_take', next: 'end' }
         ]
       },
@@ -271,14 +271,14 @@
       clear: {
         text: [
           T('The kick comes back and four hundred people lose it at once.', 'El bombo vuelve y cuatrocientas personas pierden la cabeza a la vez.', 'O bumbo volta e quatrocentas pessoas perdem a cabeça de uma vez.'),
-          T('You are stone-cold sober, or close enough, and it still takes the top of your head off. There is nothing between you and the sound. You look at Luisa: she is looking at you. You do not need to say anything. A person in front of you jumps in the air with their eyes closed, and for one second, the whole room is under their shoes.', 'Estás sobrio como una piedra, o casi, y igual te vuela la cabeza. No hay nada entre tú y el sonido. Miras a Luisa: ella te mira. No hace falta decir nada. Alguien frente a ti salta con los ojos cerrados y, por un segundo, toda la sala está bajo sus zapatos.', 'Você tá sóbrio como uma pedra, ou perto disso, e ainda assim tira o topo da sua cabeça. Não há nada entre você e o som. Você olha pra Luisa: ela te olha. Não precisa dizer nada. Uma pessoa na sua frente pula com os olhos fechados e, por um segundo, a sala inteira está debaixo dos sapatos dela.')
+          T('You are stone-cold sober, or close enough, and it still takes the top of your head off. There is nothing between you and the sound. You look at Luisa: she is looking at you. You do not need to say anything. A person in front of you jumps in the air with their eyes closed, and for one second, the whole room is under their shoes.', 'Estás sobrio como una piedra, o casi, e igual te vuela la cabeza. No hay nada entre tú y el sonido. Miras a Luisa: ella te mira. No hace falta decir nada. Alguien frente a ti salta con los ojos cerrados y, por un segundo, toda la sala está bajo sus zapatos.', 'Você tá sóbrio como uma pedra, ou perto disso, e ainda assim tira o topo da sua cabeça. Não há nada entre você e o som. Você olha pra Luisa: ela te olha. Não precisa dizer nada. Uma pessoa na sua frente pula com os olhos fechados e, por um segundo, a sala inteira está debaixo dos sapatos dela.')
         ],
         do: { fun: 16, soc: 6, flag: 'peak_clear' },
         next: 'after'
       },
       after: {
-        text: T('Time slips. When the lights come back up you are holding Luisa\'s hand. The spiral has dissolved into ten thousand tiny conversations. Benja is gone. Feña is gone. Their jackets, their voices, the little crown pill and all the rest. The room is huge and your people are somewhere in it.', 'El tiempo se escurre. Cuando vuelven las luces tienes la mano de Luisa. La espiral se disolvió en diez mil conversaciones pequeñas. Benja no está. Feña no está. Sus camperas, sus voces, la pastillita con corona y todo lo demás. La sala es enorme y tu gente está en algún lugar adentro.', 'O tempo escorre. Quando as luzes voltam você tá segurando a mão da Luisa. A espiral se dissolveu em dez mil conversinhas. O Benja sumiu. O Feña sumiu. As jaquetas, as vozes, o comprimido da coroa e tudo mais. A sala é enorme e sua galera está em algum lugar dentro dela.'),
-        do: { quest: { q7: 'done', q8: 'active' }, at: 340, call: 'scatter' }
+        text: T('Time slips. When the lights come back up you are holding Luisa\'s hand — and in the other, Benja\'s house keys on a neon lanyard. The crowd has swallowed the rest of the group. Benja is gone, Feña is gone, and Benja can\'t get home without those keys.', 'El tiempo se escurre. Cuando vuelven las luces tienes la mano de Luisa — y en la otra, las llaves de la casa de Benja en un cordón flúor. La pista se tragó al resto del grupo. Benja no está, Feña no está, y Benja no puede volver a su casa sin esas llaves.', 'O tempo escorre. Quando as luzes voltam você tá segurando a mão da Luisa — e na outra, as chaves da casa do Benja num cordão neon. A pista engoliu o resto da galera. O Benja sumiu, o Feña sumiu, e o Benja não consegue voltar pra casa sem essas chaves.'),
+        do: { quest: { q7: 'done', q8: 'active' }, flag: 'have_dani_keys', at: 340, call: 'scatter' }
       }
     }
   };
@@ -296,13 +296,17 @@
     L.leave('benjamin', dz);
     L.leave('fena', f.fena_rough ? 'welfare' : 'courtyard');
     f.benjamin_zone = dz;
-    EM.hooks.toast({ icon: 'question', text: T('Benja and Feña are gone. Check the map in your head: the dark room, the attic, the tunnel, the smoking area, the quiet room.', 'Benja y Feña desaparecieron. Revisa el mapa en tu cabeza: el cuarto oscuro, el ático, el túnel, la zona de fumar, la sala tranquila.', 'O Benja e o Feña sumiram. Confira o mapa na sua cabeça: a dark room, o sótão, o túnel, a área de fumantes, a sala de calma.'), kind: 'info', ms: 6500 });
+    EM.hooks.toast({ icon: 'question', text: T('You have Benja\'s house keys, and both he and Feña are gone. Check the map: the dark room, the attic, the tunnel, the smoking area or the quiet room.', 'Tienes las llaves de Benja, y tanto él como Feña desaparecieron. Revisa el mapa: el cuarto oscuro, el ático, el túnel, la zona de fumar o la sala tranquila.', 'Você tá com as chaves do Benja, e tanto ele quanto o Feña sumiram. Confira o mapa: a dark room, o sótão, o túnel, a área de fumantes ou a sala de calma.'), kind: 'info', ms: 6500 });
     if (EM.state.stats.hp < 20) EM.hooks.toast({ text: T('You are running on fumes. Sit down for a minute.', 'Estás con el tanque vacío. Siéntate un minuto.', 'Você tá no talo. Senta um minuto.'), kind: 'bad' });
   };
 
   /* ------------------------------------------------------------ finding them again (Q8) */
   S.regroup_check = function () {
     const s = EM.state;
+    if (s.flags.have_benjamin_keys && s.party.indexOf('benjamin') !== -1) {
+      delete s.flags.have_benjamin_keys;
+      EM.hooks.toast({ icon: 'key', text: T('You hand Benja his house keys back. "Wait, I didn\'t even notice I dropped them!"', 'Le devuelves sus llaves a Benja. «¡Espera, ni cuenta me di de que se me cayeron!»', 'Você devolve as chaves pro Benja. «Peraí, nem percebi que tinha derrubado!»'), kind: 'good', ms: 5000 });
+    }
     if (s.quests.q8 === 'active' && s.party.indexOf('benjamin') !== -1 && s.party.indexOf('fena') !== -1) {
       L.apply({ quest: { q8: 'done', q10: 'active' }, at: 400 });
       s.flags.regrouped = true;

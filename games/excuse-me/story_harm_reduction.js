@@ -271,7 +271,7 @@
       },
       once: true, do: { soc: 1, flag: 'earplugs_known' }, call: 'give_earplugs', next: 'a'
     };
-    D.nuri.nodes.a.choices.splice(2, 0, K('ask', t(`"Do you have earplugs?"`, `«¿Tienen tapones para los oídos?»`, `«Vocês têm protetor de ouvido?»`), { next: 'ep', free: true }));
+    D.nuri.nodes.a.choices.splice(2, 0, K('ask', t(`"Do you have earplugs?"`, `«¿Tienen tapones para los oídos?»`, `«Vocês têm protetor de ouvido?»`), { do: { soc: -1, hp: 5, weird: -5 }, next: 'ep', free: true }));
   }
   S.give_earplugs = function () {
     const s = EM.state, i = inv(s); if (i.earplugs >= 2) return;
@@ -339,7 +339,7 @@
       t(`She tilts her head toward the left. "And the man in the black T-shirt over there, Camilo, is the founder of the real foundation, the one in Chile. We borrowed his name for tonight. Go say hi. He loves it."`, `Inclina la cabeza hacia la izquierda. «Y el señor de la camiseta negra de allá, Camilo, es el fundador de la fundación de verdad, la de Chile. Le pedimos prestado el nombre por esta noche. Ve a saludarlo. Le encanta».`, `Ela inclina a cabeça pra esquerda. «E o cara de camiseta preta ali, o Camilo, é o fundador da fundação de verdade, a do Chile. A gente pegou o nome dele emprestado por essa noite. Vai lá dar um oi. Ele adora».`)
     ], once: true, do: { soc: 1, flag: 'rd_known' }, next: 'a'
   };
-  D.nuri.nodes.a.choices.splice(1, 0, K('ask', t(`"Who is ${RD}?"`, `«¿Quiénes son ${RD}?»`, `«Quem é a ${RD}?»`), { next: 'rd', free: true }));
+  D.nuri.nodes.a.choices.splice(1, 0, K('ask', t(`"Who is ${RD}?"`, `«¿Quiénes son ${RD}?»`, `«Quem é a ${RD}?»`), { do: { soc: -1, weird: -1 }, next: 'rd', free: true }));
 
   /* ------------------------------------------------ the crew flanking the stand: black and neon T-shirts, not talkers */
   const crew = [
@@ -361,9 +361,9 @@
         text: t(`A man in a plain black T-shirt stands a few steps from the stand, watching it the way people watch something they care about. He notices you and smiles. "Hi. I'm Camilo. Camilo O."`, `Un hombre con una camiseta negra lisa está parado a unos pasos del stand, mirándolo como se mira algo que se quiere. Te nota y sonríe. «Hola. Soy Camilo. Camilo O.»`, `Um homem de camiseta preta lisa tá parado a alguns passos do stand, olhando pra ele do jeito que se olha pra algo de que se gosta. Ele te nota e sorri. «Oi. Eu sou o Camilo. Camilo O.»`),
         do: { flag: 'camilo_met' },
         choices: [
-          K('ask', t(`"Who are you?"`, `«¿Quién eres?»`, `«Quem é você?»`), { next: 'who' }),
-          K('ask', t(`"Where can I follow you?"`, `«¿Dónde te puedo seguir?»`, `«Onde posso te seguir?»`), { next: 'insta' }),
-          K('chill', t(`"Just saying hi."`, `«Solo saludo».`, `«Só vim dar um oi».`), { do: { soc: 2 }, next: null, free: true })
+          K('ask', t(`"Who are you?"`, `«¿Quién eres?»`, `«Quem é você?»`), { do: { soc: -1, weird: -1 }, next: 'who' }),
+          K('ask', t(`"Where can I follow you?"`, `«¿Dónde te puedo seguir?»`, `«Onde posso te seguir?»`), { do: { soc: -1, weird: -1 }, next: 'insta' }),
+          K('chill', t(`"Just saying hi."`, `«Solo saludo».`, `«Só vim dar um oi».`), { do: { soc: 2, fun: 1 }, next: null, free: true })
         ]
       },
       who: {
@@ -374,7 +374,7 @@
       a2: {
         text: t(`He looks at the stand, at Isi, at the people in black and neon T-shirts. "I'm very happy to see us in here. Come by when you can."`, `Mira el stand, a Isi, a la gente de camisetas negras y neón. «Me da mucha alegría vernos aquí adentro. Pasa cuando puedas».`, `Ele olha o stand, a Isi, o pessoal de camisetas pretas e neon. «Fico muito feliz de ver a gente aqui dentro. Passa lá quando puder».`),
         choices: [
-          K('ask', t(`"Where can I follow you?"`, `«¿Dónde te puedo seguir?»`, `«Onde posso te seguir?»`), { next: 'insta' }),
+          K('ask', t(`"Where can I follow you?"`, `«¿Dónde te puedo seguir?»`, `«Onde posso te seguir?»`), { do: { soc: -1, weird: -1 }, next: 'insta' }),
           K('chill', t(`"Thank you for what you do."`, `«Gracias por lo que hacen».`, `«Obrigado pelo que vocês fazem».`), { do: { soc: 3, fun: 2, flag: 'camilo_thanked' }, next: null, free: true, react: t(`He puts a hand on his chest. "Thank you for listening."`, `Se lleva una mano al pecho. «Gracias por escuchar».`, `Ele põe a mão no peito. «Obrigado por ouvir».`) })
         ]
       },
@@ -383,7 +383,7 @@
         do: { soc: 2, flag: 'camilo_insta' },
         choices: [
           K('yes', t(`"Following, right now."`, `«Los sigo ahora mismo».`, `«Tô seguindo agora mesmo».`), { do: { fun: 2, soc: 2 }, next: null, free: true, react: t(`He grins. "Thank you. Say hi to Isi on your way."`, `Sonríe. «Gracias. Saluda a Isi de mi parte».`, `Ele abre um sorriso. «Valeu. Dá um oi pra Isi por mim».`) }),
-          K('chill', t(`"I'll look you up later."`, `«Los busco más tarde».`, `«Te procuro mais tarde».`), { next: null, free: true })
+          K('chill', t(`"I'll look you up later."`, `«Los busco más tarde».`, `«Te procuro mais tarde».`), { do: { soc: -1, weird: 1 }, next: null, free: true })
         ]
       }
     }
@@ -455,7 +455,7 @@
   /* ------------------------------------------------ Isi, plain and direct + alcohol + dubstep gag */
   const greeting = [
     t(`"Hi. I'm Isi, from ${RD}. Water on the left, notebook on the right. We don't take names. What do you need?" Her black T-shirt says RD.`, `«Hola. Soy Isi, de ${RD}. Agua a la izquierda, cuaderno a la derecha. No anotamos nombres. ¿Qué necesitas?» Su camiseta negra dice RD.`, `«Oi. Sou a Isi, da ${RD}. Água à esquerda, caderno à direita. A gente não anota nomes. Do que você precisa?» A camiseta preta dela diz RD.`),
-    t(`"One reminder for everyone: alcohol is a drug too. We don't test it, but give it the same care as anything else."`, `«Un recordatorio para todos: el alcohol también es una droga. No lo testeamos, pero cuídalo igual que cualquier otra cosa».`, `«Um lembrete pra todo mundo: o álcool também é uma droga. A gente não testa, mas tenha o mesmo cuidado que teria com qualquer outra coisa».`)
+    t(`"One reminder for everyone: alcohol is a drug too. We don't test it, but give it the same care as anything else you take."`, `«Un recordatorio para todos: el alcohol también es una droga. No lo testeamos, pero cuídalo igual que cualquier otra cosa que consumas».`, `«Um lembrete pra todo mundo: o álcool também é uma droga. A gente não testa, mas tenha o mesmo cuidado que teria com qualquer outra coisa que você consumir».`)
   ];
   const GAG = [
     t(`"Still no dubstep. I started a petition. It has one signature, mine, twice."`, `«Todavía no hay dubstep. Empecé una petición. Tiene una firma, la mía, dos veces».`, `«Ainda sem dubstep. Comecei um abaixo-assinado. Tem uma assinatura, a minha, duas vezes».`),
@@ -475,8 +475,8 @@
     text: t(`"No, we don't test alcohol. But alcohol is a psychoactive substance, and it deserves the same care as any other drug. Know how much you are having, go slowly, drink water, and don't mix it with other things."`, `«No, el alcohol no lo testeamos. Pero el alcohol es una sustancia psicoactiva y merece el mismo cuidado que cualquier otra droga. Sabe cuánto estás tomando, ve despacio, toma agua y no lo mezcles con otras cosas».`, `«Não, álcool a gente não testa. Mas o álcool é uma substância psicoativa e merece o mesmo cuidado que qualquer outra droga. Saiba quanto você está bebendo, vá devagar, beba água e não misture com outras coisas».`),
     choices: [K('chill', t(`"Thanks. I'll take it slow."`, `«Gracias. Voy a ir despacio».`, `«Valeu. Vou com calma».`), { do: { soc: 2, care: 1 }, next: null, free: true })]
   };
-  const ask = K('ask', t(`"Do you test alcohol?"`, `«¿Testean el alcohol?»`, `«Vocês testam álcool?»`), { next: 'alcohol', free: true });
-  const dubAsk = K('ask', t(`"Tell me about the dubstep."`, `«Cuéntame del dubstep».`, `«Me conta do dubstep».`), { next: 'dub', free: true });
+  const ask = K('ask', t(`"Do you test alcohol?"`, `«¿Testean el alcohol?»`, `«Vocês testam álcool?»`), { do: { soc: -1, weird: -2 }, next: 'alcohol', free: true });
+  const dubAsk = K('ask', t(`"Tell me about the dubstep."`, `«Cuéntame del dubstep».`, `«Me conta do dubstep».`), { do: { fun: 10, hp: 10, weird: -5 }, next: 'dub', free: true });
   D.nuri.nodes.dub = {
     text: [
       t(`"Dubstep. Finally, someone asks." Isi sits up straight. "A good drop is a whole room breathing out at the same time. For four seconds nobody is thinking about anything. In my work, four seconds of that is a lot."`, `«Dubstep. Por fin alguien pregunta». Isi se endereza. «Un buen drop es una sala entera soltando el aire al mismo tiempo. Durante cuatro segundos nadie piensa en nada. En mi trabajo, cuatro segundos disso es mucho».`, `«Dubstep. Finalmente alguém pergunta». A Isi se endireita. «Um bom drop é uma sala inteira soltando o ar ao mesmo tempo. Durante quatro segundos ninguém pensa em nada. No meu trabalho, quatro segundos disso é muito».`),
@@ -485,9 +485,9 @@
     ],
     do: { soc: 2, fun: 2, flag: 'isi_chatted' },
     choices: [
-      K('ask', t(`"Skrillex? Really?"`, `«¿Skrillex? ¿En serio?»`, `«Skrillex? Sério?»`), { next: 'skrillex', free: true }),
+      K('ask', t(`"Skrillex? Really?"`, `«¿Skrillex? ¿En serio?»`, `«Skrillex? Sério?»`), { do: { fun: 2, soc: 1 }, next: 'skrillex', free: true }),
       K('yes', t(`"I'll tell them."`, `«Se lo digo».`, `«Eu falo com ela».`), { do: { fun: 3, soc: 3, flag: 'req_wobble' }, next: null, react: t(`"Thank you. Say it was me. Say Isi, quiet room, one wobble."`, `«Gracias. Diles que fui yo. Di Isi, sala tranquila, un wobble».`, `«Valeu. Diz que fui eu. Diz Isi, sala de calma, um wobble».`) }),
-      K('chill', t(`"Maybe later."`, `«Quizás más tarde».`, `«Talvez mais tarde».`), { next: null, free: true })
+      K('chill', t(`"Maybe later."`, `«Quizás más tarde».`, `«Talvez mais tarde».`), { do: { fun: -1, soc: -1 }, next: null, free: true })
     ]
   };
   D.nuri.nodes.skrillex = {

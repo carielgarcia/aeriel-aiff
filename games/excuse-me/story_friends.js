@@ -10,20 +10,20 @@
     forced: true, who: 'luisa', start: 'a', nodes: {
       a: {
         text: [
-          T('"THERE you are. We started a search party."', '«AHÍ estás. Habíamos armado una búsqueda».', '«AÍ está você. A gente já tinha montado uma busca».'),
-          T('BENJA: "You smell like outside! I love outside! Do you want a gum? I am so happy to see you I could cry. I might."', 'BENJA: «¡Hueles a la calle! ¡Amo la calle! ¿Quieres un chicle? Estoy tan feliz de verte que podría llorar. Capaz lloro».', 'BENJA: «Você cheira a rua! Eu amo a rua! Quer um chiclete? Tô tão feliz de te ver que podia chorar. Talvez eu chore».'),
-          T('FEÑA: "Hey. You came. Good. Is there something to sit on? My legs are doing a thing."', 'FEÑA: «Hola. Viniste. Bien. ¿Hay algo para sentarse? Mis piernas están haciendo algo».', 'FEÑA: «Oi. Você veio. Que bom. Tem algo pra sentar? Minhas pernas tão fazendo uma coisa».')
+          T('"THERE you are. We were thinking of coming to look for you."', '«AHÍ estás. Habíamos pensado en ir a buscarte».', '«AÍ está você. A gente tinha pensado em ir te procurar».'),
+          T('BENJA: "Want a gum? I am so happy to see you I could cry."', 'BENJA: «¿Quieres un chicle? Estoy tan feliz de verte que podría llorar».', 'BENJA: «Quer um chiclete? Tô tão feliz de te ver que podia chorar».'),
+          T('FEÑA: "Hey. You came. Good. Is there something to sit on? I\'m beat, man."', 'FEÑA: «Hola. Viniste. Bien. ¿Hay algo para sentarse? Me cansé, vieja».', 'FEÑA: «Oi. Você veio. Que bom. Tem algo pra sentar? Cansei, cara».')
         ],
         choices: [
-          { tone: 'chill', t: T('"Sorry I\'m late. Bus 14 is a liar."', '«Perdón por llegar tarde. El bus 14 es un mentiroso».', '«Desculpa o atraso. O ônibus 14 é um mentiroso».'), do: { fun: 2, soc: 2, bond: { luisa: 1 } }, next: 'b' },
+          { tone: 'chill', t: T('"Sorry I\'m late. Bus 14 took forever."', '«Perdón por llegar tarde. El bus 14 se demoró demasiado».', '«Desculpa o atraso. O ônibus 14 demorou demais».'), do: { soc: 1, bond: { luisa: 1 } }, next: 'b' },
           { tone: 'hug', t: T('"Group hug. Right now."', '«Abrazo grupal. Ahora mismo».', '«Abraço coletivo. Agora mesmo».'), do: { fun: 3, soc: 4, bond: { luisa: 1, benjamin: 1, fena: 1 } }, next: 'b' },
-          { tone: 'care', t: T('(To Feña) "You okay? You look pale."', '(A Feña) «¿Estás bien? Estás pálido».', '(Pro Feña) «Você tá bem? Tá pálido».'), do: { care: 1, bond: { fena: 2 }, flag: 'fena_checked' }, next: 'b', react: T(`Feña's face relaxes. "…A bit. Thank you for asking."`, `El rostro de Feña se relaja. «…Un poco. Gracias por preguntar».`, `O rosto do Feña relaxa. «…Um pouco. Valeu por perguntar».`) },
-          { tone: 'joke', t: T('"A search party? Where\'s the flyer?"', '«¿Una búsqueda? ¿Dónde está el afiche?»', '«Uma busca? Cadê o cartaz?»'), do: { fun: 3, bond: { benjamin: 1 } }, next: 'b' }
+          { tone: 'care', t: T('(To Feña) "You okay? You look pale."', '(A Feña) «¿Estás bien? Estás pálido».', '(Pro Feña) «Você tá bem? Tá pálido».'), do: { weird: -4, soc: 1, care: 1, bond: { fena: 2 }, flag: 'fena_checked' }, next: 'b', react: T(`Feña's face relaxes. "…A bit. Thank you for asking."`, `El rostro de Feña se relaja. «…Un poco. Gracias por preguntar».`, `O rosto do Feña relaxa. «…Um pouco. Valeu por perguntar».`) },
+          { tone: 'joke', t: T('"Looking for me? In the darkroom?"', '«¿A buscarme? ¿En el cuarto oscuro?»', '«Me procurar? No quarto escuro?»'), do: { fun: 4, bond: { benjamin: 1 } }, next: 'b' }
         ]
       },
       b: {
         text: [
-          T('LUISA: "Okay. I need to pee. Urgently. It is the kind of emergency that has a face."', 'LUISA: «Bueno. Tengo que hacer pipí. Urgente. Es el tipo de emergencia que tiene cara».', 'LUISA: «Tá. Preciso fazer xixi. Urgente. É o tipo de emergência que tem cara».'),
+          T('LUISA: "Okay. I need to pee. URGENT.".', 'LUISA: «Bueno. Tengo que hacer pipí. URGENTE.».', 'LUISA: «Tá. Preciso fazer xixi. URGENTE.».'),
           T('BENJA: "I\'ll come! Moral support!" FEÑA: "I\'m not staying alone out here." LUISA: "Then we move together. Nobody gets lost. Say it."', 'BENJA: «¡Voy yo! ¡Apoyo moral!» FEÑA: «No me quedo solo aquí». LUISA: «Entonces nos movemos juntos. Nadie se pierde. Díganlo».', 'BENJA: «Eu vou! Apoio moral!» FEÑA: «Não fico sozinho aqui». LUISA: «Então a gente se move junto. Ninguém se perde. Falem».')
         ],
         choices: [
@@ -32,7 +32,7 @@
         ]
       },
       c: {
-        text: T('The three of them fall in behind you like ducklings with eyeliner. Time to get across the main floor to the toilets.', 'Los tres se ponen detrás de ti como patitos con delineador. Hora de cruzar la pista principal hacia los baños.', 'Os três se enfileiram atrás de você como patinhos de delineador. Hora de cruzar a pista principal até os banheiros.'),
+        text: T('The three of them fall in behind you like ducklings. Time to get across the main floor to the toilets.', 'Los tres se ponen detrás de ti como patitos. Hora de cruzar la pista principal hacia los baños.', 'Os três se enfileiram atrás de você como patinhos. Hora de cruzar a pista principal até os banheiros.'),
         do: { join: ['luisa', 'benjamin', 'fena'], quest: { q1: 'done', q2: 'active' }, at: 150, call: 'q2_start', fun: 4 }
       }
     }

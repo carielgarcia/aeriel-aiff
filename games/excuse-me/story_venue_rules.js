@@ -71,7 +71,8 @@
   });
   addRude('dragan', 'a', {
     t: T('"Move. I know the owner."', '«Muévete. Conozco al dueño».', '«Sai da frente. Eu conheço o dono.»'), next: 'a',
-    react: T('Dragan crosses his arms. He does not move. He writes something on the clipboard, and this time it is not decorative.', 'Dragan se cruza de brazos. No se mueve. Anota algo en la carpeta, y esta vez no es decorativo.', 'Dragan cruza os braços. Não se mexe. Anota algo na prancheta, e dessa vez não é decorativo.')
+    do: { weird: 50 },
+    react: T('Dragan crosses his arms. He does not move. He writes something on the clipboard, and this time it is not decorative.', 'Dragan se cruza de brazos. No se mueve. Anota algo en la carpeta, y esta vez no es decorativo.', 'Dragan cruza os braços. Não se mexe. Anota algo na prancheta, e dessa vez no é decorativo.')
   });
   addRude('rosa_wait', 'a', {
     t: T('"Could you hurry up with that mop?"', '«¿Puedes apurarte con ese trapeador?»', '«Dá pra andar logo com esse esfregão?»'),

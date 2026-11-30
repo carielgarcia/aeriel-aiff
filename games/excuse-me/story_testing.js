@@ -199,8 +199,8 @@
           return EM.drugs.pages(e.real, e.kind, e.imprint);
         },
         choices: [
-          K('chill', t(`"Thank you. I'll think about it."`, `«Gracias. Lo voy a pensar».`, `«Valeu. Vou pensar».`), { do: { soc: 2, care: 1 }, next: null }),
-          K('care', t(`"Bin it."`, `«A la basura».`, `«Pra lixeira».`), { req: function (s) { return !!s.stashResult; }, call: 'isi_bin', do: { care: 1, soc: 2 }, next: null })
+          K('chill', t(`"Thank you. I'll think about it."`, `«Gracias. Lo voy a pensar».`, `«Valeu. Vou pensar».`), { do: { soc: 2, care: 1, weird: -2 }, next: null }),
+          K('care', t(`"Bin it."`, `«A la basura».`, `«Pra lixeira».`), { req: function (s) { return !!s.stashResult; }, call: 'isi_bin', do: { care: 1, soc: 2, hp: 5, weird: -4 }, next: null })
         ]
       }
     }
@@ -216,20 +216,20 @@
   const isiA = D.nuri.nodes.a.choices;
   KINDS.forEach(function (k) {
     const N = KIND[k], lc = function (x) { return x.toLowerCase(); };
-    isiA.unshift(K('honest', t(`"Can you test the ${lc(N.en)} I bought?"`, `«¿Puedes probar la ${lc(N.es)} que compré?»`, `«Você pode testar a ${lc(N.pt)} que comprei?»`), { req: function () { return story.hasStash(k, true); }, call: 'test_' + k, next: null, free: true }));
+    isiA.unshift(K('honest', t(`"Can you test the ${lc(N.en)} I bought?"`, `«¿Puedes probar la ${lc(N.es)} que compré?»`, `«Você pode testar a ${lc(N.pt)} que comprei?»`), { req: function () { return story.hasStash(k, true); }, call: 'test_' + k, do: { soc: -1, hp: 5, weird: -5 }, next: null, free: true }));
   });
   /* the person: kind, fond of seafood and tattoos, and let down by the setlist */
-  isiA.push(K('chill', t(`"What do you like, when you're not here?"`, `«¿Qué te gusta cuando no estás aquí?»`, `«Do que você gosta quando não está aqui?»`), { next: 'chat' }));
+  isiA.push(K('chill', t(`"What do you like, when you're not here?"`, `«¿Qué te gusta cuando no estás aquí?»`, `«Do que você gosta quando não está aqui?»`), { do: { fun: 5, soc: 5 }, next: 'chat' }));
   D.nuri.nodes.chat = {
-    text: t(`Isi lights up in a way that has nothing to do with work. "Shellfish. I would kill for a plate of garlic mussels right now, with lemon, with the little crunchy edges. And tattoos. Look." She turns her forearm: a tiny mussel holding a tinier cross. "Sunday's the next one. Also, and I'll say it at the quiet table because nobody else will, the DJ does not play enough dubstep. I've put in a request. The request is on a napkin."`, `Isi se ilumina de una forma que no tiene nada que ver con el trabajo. «Mariscos. Mataría por un plato de choritos al ajillo ahora mismo, con limón, con los bordes crocantes. Y tatuajes. Mira». Gira el antebrazo: un chorito chiquito sosteniendo una cruz todavía más chiquita. «El próximo es el domingo. Además, y lo digo en la mesa tranquila porque nadie más lo va a decir, el DJ no pone suficiente dubstep. Ya hice un pedido. El pedido está en una servilleta».`, `A Isi se ilumina de um jeito que não tem nada a ver com trabalho. «Frutos do mar. Eu mataria por um prato de mexilhões no alho agora, com limão, com as pontinhas crocantes. E tatuagem. Olha». Ela vira o antebraço: um mexilhãozinho minúsculo segurando uma cruz menorzinha ainda. «A próxima é domingo. Além disso, e eu falo na mesa de calma porque ninguém mais vai falar, a DJ não toca dubstep suficiente. Já fiz um pedido. O pedido está num guardanapo».`),
+    text: t(`Isi lights up in a way that has nothing to do with work. "Shellfish. I would kill for a plate of garlic mussels right now, with lemon, with the little crunchy edges. And tattoos. Look." She turns her forearm: a tiny mussel holding a tinier cross. "Sunday's the next one. Also, and I'll say it at the quiet table because nobody else will, the DJ does not play enough dubstep. I've put in a request. I wrote down the names of a couple of Skrillex tracks on a napkin."`, `Isi se ilumina de una forma que no tiene nada que ver con el trabajo. «Mariscos. Mataría por un plato de choritos al ajillo ahora mismo, con limón, con los bordes crocantes. Y tatuajes. Mira». Gira el antebrazo: un chorito chiquito sosteniendo una cruz todavía más chiquita. «El próximo es el domingo. Además, y lo digo en la mesa tranquila porque nadie más lo va a decir, el DJ no pone suficiente dubstep. Ya hice un pedido. Anoté los nombres de un par de canciones de Skrillex en una servilleta».`, `A Isi se ilumina de um jeito que não tem nada a ver com trabalho. «Frutos do mar. Eu mataria por um prato de mexilhões no alho agora, com limão, com as pontinhas crocantes. E tatuagem. Olha». Ela vira o antebraço: um mexilhãozinho minúsculo segurando uma cruz menorzinha ainda. «A próxima é domingo. Além disso, e eu falo na mesa de calma porque ninguém mais vai falar, a DJ não toca dubstep suficiente. Já fiz um pedido. Anotei os nomes de umas músicas do Skrillex num guardanapo».`),
     do: { soc: 3, fun: 2, flag: 'isi_chatted' },
     next: 'chat2'
   };
   D.nuri.nodes.chat2 = {
     text: t(`She hands you a marker. "Want one? Not a real one. A little mussel, on your arm, that will be gone by Tuesday. It's the only tattoo I'm sure of."`, `Te pasa un marcador. «¿Quieres uno? No uno de verdad. Un chorito en el brazo que se te va el martes. Es el único tatuaje del que estoy segura».`, `Ela te entrega uma caneta. «Quer um? Não um de verdade. Um mexilhãozinho no braço que sai na terça. É a única tatuagem de que tenho certeza».`),
     choices: [
-      K('bold', t(`"Yes. Draw."`, `«Sí. Dibuja».`, `«Sim. Desenha».`), { do: { fun: 5, soc: 3, flag: 'isi_ink' }, next: null, react: t(`A small mussel, a few careful lines, one eye. "He's called Gerard. Look after him." It is, for the record, extremely good. Your arm will never be the same until Tuesday.`, `Un chorito, unas pocas líneas cuidadosas, un ojo. «Se llama Gerardo. Cuídalo». Es, para que conste, buenísimo. Tu brazo no volverá a ser el mismo hasta el martes.`, `Um mexilhãozinho, poucas linhas cuidadosas, um olho. «Ele se chama Gerardo. Cuida dele». É, pra constar, ótimo. Seu braço não vai ser o mesmo até terça.`) }),
-      K('chill', t(`"Not tonight. But I love the mussel."`, `«Esta noche no. Pero amo el chorito».`, `«Hoje não. Mas amo o mexilhão».`), { do: { soc: 2 }, next: null })
+      K('bold', t(`"Yes. Draw."`, `«Sí. Dibuja».`, `«Sim. Desenha».`), { do: { fun: 10, soc: 3, weird: -5, flag: 'isi_ink' }, next: null, react: t(`A small mussel, a few careful lines, one eye. "He's called Gerard. Look after him." It is, for the record, extremely good. Your arm will never be the same until Tuesday.`, `Un chorito, unas pocas líneas cuidadosas, un ojo. «Se llama Gerardo. Cuídalo». Es, para que conste, buenísimo. Tu brazo no volverá a ser el mismo hasta el martes.`, `Um mexilhãozinho, poucas linhas cuidadosas, um olho. «Ele se chama Gerardo. Cuida dele». É, pra constar, ótimo. Seu braço não vai ser o mesmo até terça.`) }),
+      K('chill', t(`"Not tonight, but thank you!"`, `«Esta noche no, pero ¡gracias!».`, `«Hoje não, mas obrigada!».`), { do: { fun: -1, soc: 2 }, next: null })
     ]
   };
   /* the same table after the friends' pill has been checked */

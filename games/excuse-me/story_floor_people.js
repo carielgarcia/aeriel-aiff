@@ -457,7 +457,7 @@
     ],
     do: { flag: 'note_delivered', fun: 4, soc: 3 }, next: 'a'
   };
-  D.resident.nodes.a.choices.push(K('care', t(`Hand over Cleo's napkin.`, `Entregar la servilleta de Cleo.`, `Entregar o guardanapo da Cleo.`), { req: { flag: 'note_cleo', no: 'note_delivered' }, next: 'note' }));
+  D.resident.nodes.a.choices.push(K('care', t(`Hand over Cleo's napkin.`, `Entregar la servilleta de Cleo.`, `Entregar o guardanapo da Cleo.`), { req: { flag: 'note_cleo', no: 'note_delivered' }, do: { soc: 2, weird: -1 }, next: 'note' }));
 
   /* ============================================================ PLACEMENT */
   const N = function (zone, d) { Z[zone].npc(d); };
