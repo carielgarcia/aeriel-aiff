@@ -4458,12 +4458,21 @@ body[data-view="message"] #message-subsite {
   /* Footer: two rows locked to the frame edges */
   .footer-layout.container {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas: "mark nav" "copy ost";
     row-gap: 28px;
     column-gap: 24px;
     align-items: center;
+    /* drop the flex-era distribution rules so no engine spreads the columns differently */
+    justify-content: stretch;
+    justify-items: stretch;
+    flex-wrap: nowrap;
+    width: 100%;
     text-align: left;
+  }
+
+  .footer-layout > * {
+    min-width: 0;
   }
 
   .footer-layout .footer-photo-mark { grid-area: mark; justify-self: start; margin-left: -8px; } /* cancels its 8px touch padding so the glyph sits on the frame edge */
